@@ -62,6 +62,9 @@ textarea.in{resize:vertical}
 .dc{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;justify-content:center}
 .chip{display:inline-flex;align-items:center;gap:7px;font-weight:650}
 .it{display:flex;gap:9px;align-items:center;min-height:36px}
+[data-plan-row][data-assign]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[data-plan-row][data-assign] *{pointer-events:none!important}
+[data-plan-row][data-assign]:active{filter:brightness(.96)}
 .dot{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.7);filter:saturate(.75) brightness(1.12)}
 .tk{background:none;border:0;padding:4px 0;font:inherit;color:inherit;text-align:start;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:44px;width:100%}
 .done .t{text-decoration:line-through;color:var(--mut)}
@@ -495,6 +498,9 @@ I18N.de["Tap a name to mark it green on the table."]="Tippe auf einen Namen, um 
 I18N.de["Tap a person at the top, then tap an area below to assign them."]="Tippe oben auf eine Person und dann unten auf einen Bereich, um sie zuzuweisen.";I18N.ar["Tap a person at the top, then tap an area below to assign them."]="اضغط شخصًا في الأعلى، ثم اضغط منطقة بالأسفل لإسنادها إليه.";
 I18N.de["Family members — tap to assign"]="Familienmitglieder – zum Zuweisen antippen";I18N.ar["Family members — tap to assign"]="أفراد العائلة — اضغط للإسناد";
 I18N.de["Assign {name} here"]="{name} hier zuweisen";I18N.ar["Assign {name} here"]="إسناد {name} هنا";
+I18N.de["{name} selected — tap an area below to assign them. Tap {name} again to finish."]="{name} ausgewählt – tippe unten auf einen Bereich, um zuzuweisen. Tippe erneut auf {name}, um fertig zu sein.";I18N.ar["{name} selected — tap an area below to assign them. Tap {name} again to finish."]="تم اختيار {name} — اضغط منطقة بالأسفل لإسنادها إليه. اضغط {name} مرة أخرى للإنهاء.";
+I18N.de["Tap to assign {name}"]="Tippen, um {name} zuzuweisen";I18N.ar["Tap to assign {name}"]="اضغط لإسناد {name}";
+I18N.de["{name} assigned to {area} ✓"]="{name} → {area} ✓";I18N.ar["{name} assigned to {area} ✓"]="تم إسناد {name} إلى {area} ✓";
 I18N.de["Shifts"]="Schichten";I18N.ar["Shifts"]="الورديات";
 I18N.de["Areas"]="Bereiche";I18N.ar["Areas"]="المناطق";
 I18N.de["Add one"]="Einen hinzufügen";I18N.ar["Add one"]="إضافة واحد";
@@ -1727,7 +1733,7 @@ function planView(p){
     h+='<div class="lab">'+esc(tr('Family members — tap to assign'))+'</div><div class="seg" aria-label="'+esc(tr('Family members — tap to assign'))+'">'
       +topEntries.map(function(e){var mm=planEntryMember(p,e),sel=S.planSel===e;
         return '<button class="pb" data-act="psel" data-v="'+esc(e)+'" aria-pressed="'+sel+'"'+planChipStyle(p,mm,e,sel?';outline:3px solid var(--ink);outline-offset:1px':'')+'">'+planAv(mm,20)+esc(planEntryName(p,e))+(mm&&mm.demo?' ('+esc(tr('demo'))+')':'')+(sel?' ✓':'')+'</button>'}).join('')
-      +'</div><p class="m" style="margin:4px 0 0">'+esc(tr('Tap a person at the top, then tap an area below to assign them.'))+'</p>'+msgBox();
+      +'</div><p class="m" role="status" style="margin:4px 0 0'+(S.planSel?';font-weight:750;color:var(--ink)':'')+'">'+esc(S.planSel?tr('{name} selected — tap an area below to assign them. Tap {name} again to finish.',{name:planEntryName(p,S.planSel)}):tr('Tap a person at the top, then tap an area below to assign them.'))+'</p>'+msgBox();
   }else{
     h+='<div class="seg" aria-label="People in this plan">'+planPeopleVisible(p).map(function(e){var mm=p.kind==='shift'?null:planEntryMember(p,e);
       if(p.kind==='shift'){var sx=shiftPersonByName(e);return '<span class="pchip"'+(sx?' style="background:'+soft(sx.c)+';color:'+ink(soft(sx.c))+'"':'')+'>'+esc(e)+'</span>'}
@@ -1764,19 +1770,33 @@ function planView(p){
       var v=pVal(p,b,j),k=b+'|'+j,cell;
       var vm=p.kind==='shift'?(v?{c:shiftColor(v)}:null):planEntryMember(p,v);
       var vName=p.kind==='shift'?v:planEntryName(p,v);
-      if(o){
+      var assignMode=o&&p.kind!=='shift'&&!!S.planSel;
+      var selM=assignMode?planEntryMember(p,S.planSel):null;
+      var selCol=assignMode?planEntryColor(p,S.planSel):null;
+      if(assignMode){
+        cell=(v?'<span class="pchip"'+planChipStyle(p,vm,v)+'>'+planAv(vm,18)+esc(vName)+'</span>':'')
+          +'<span class="pchip" style="border:2px dashed '+(selCol||'var(--line)')+';background:var(--card);color:var(--ink)">👆 '+esc(tr('Tap to assign {name}',{name:planEntryName(p,S.planSel)}))+'</span>';
+      }else if(o){
         var cellCol=p.kind==='shift'?(vm?vm.c:null):(planSeesColor(vm)?planEntryColor(p,v):null);
         cell='<select data-pf="cell" data-k="'+k+'" class="'+(v&&v===p.hl&&cellCol?'gr':'')+'"'+(cellCol?' style="background:'+soft(cellCol)+';color:'+ink(soft(cellCol))+';font-weight:700"':'')+' aria-label="'+esc(areaName(a))+' '+esc(lab)+'"><option value="auto"'+(p.cells[k]===undefined?' selected':'')+'>'+(esc(planEntryName(p,pAuto(p,b,j)))||'-')+' ('+esc(tr('auto'))+')</option><option value="-"'+(p.cells[k]==='-'?' selected':'')+'>'+esc(tr('Nobody'))+'</option>'
           +planPeopleVisible(p).map(function(e){return '<option value="'+esc(e)+'"'+(p.cells[k]===e?' selected':'')+'>'+esc(planEntryName(p,e))+'</option>'}).join('')+'</select>';
       }else{if(vm&&vm.demo&&!displayMember(vm)){v='';vName=''}cell=v?'<span class="pchip"'+(p.kind==='shift'?(vm?' style="background:'+soft(vm.c)+';color:'+ink(soft(vm.c))+'"':''):planChipStyle(p,vm,v))+'>'+(p.kind==='shift'?'':planAv(vm,18))+esc(vName)+'</span>':'<span class="m">-</span>'}
       var pt=(p.times&&p.times[k])||{};
-      var timeHtml=o?'<span style="display:inline-flex;gap:4px;align-items:center"><input type="time" data-pf="tstart" data-k="'+k+'" aria-label="'+esc(tr('Start'))+' '+esc(areaName(a))+'" value="'+esc(pt.time||'')+'" style="max-width:118px"><span>–</span><input type="time" data-pf="tend" data-k="'+k+'" aria-label="'+esc(tr('End'))+' '+esc(areaName(a))+'" value="'+esc(pt.end||'')+'" style="max-width:118px"></span>'
+      var timeHtml=assignMode?(timeRange(pt)?'<span class="m">🕐 '+esc(timeRange(pt))+'</span>':''):o?'<span style="display:inline-flex;gap:4px;align-items:center"><input type="time" data-pf="tstart" data-k="'+k+'" aria-label="'+esc(tr('Start'))+' '+esc(areaName(a))+'" value="'+esc(pt.time||'')+'" style="max-width:118px"><span>–</span><input type="time" data-pf="tend" data-k="'+k+'" aria-label="'+esc(tr('End'))+' '+esc(areaName(a))+'" value="'+esc(pt.end||'')+'" style="max-width:118px"></span>'
         :(timeRange(pt)?'<span class="m">🕐 '+esc(timeRange(pt))+'</span>':'');
       var pk='plan:'+p.id+':'+p.start+':'+k;var isToday=p.unit==='week'?(dnn(now)>=dnn(d0)&&dnn(now)<dnn(d0)+7):dnn(now)===dnn(d0);var canMark=!!v&&(isOwner()||(vm&&vm.id===S.v)||(mem(S.v)&&v===mem(S.v).n));
       var rowCol=p.kind!=='shift'&&v&&planSeesColor(vm)?planEntryColor(p,v):null;
       var ownRow=!!rowCol;
-      var areaHtml=(o&&p.kind!=='shift')?'<button class="t" data-act="passign" data-k="'+k+'" aria-label="'+esc(S.planSel?tr('Assign {name} here',{name:planEntryName(p,S.planSel)}):tr('Tap a person at the top, then tap an area below to assign them.'))+' '+esc(areaName(a))+'" style="background:none;border:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;padding:8px 4px;text-align:start">'+esc(areaName(a))+'</button>':'<span class="t">'+esc(areaName(a))+'</span>';
-      return '<div class="it" data-plan-row="'+k+'"'+(ownRow?' data-own="1"':'')+' style="justify-content:space-between;min-height:44px;flex-wrap:wrap'+(ownRow?';background:'+soft(rowCol)+';border-radius:14px;padding:4px 10px':'')+'">'+areaHtml+cell+timeHtml+(isToday?markBtn(pk,areaName(a),canMark):'')+markInfo(pk)+'</div>';
+      var areaHtml=assignMode?'<span class="t">'+esc(areaName(a))+'</span>':(o&&p.kind!=='shift')?'<button class="t" data-act="passign" data-k="'+k+'" aria-label="'+esc(S.planSel?tr('Assign {name} here',{name:planEntryName(p,S.planSel)}):tr('Tap a person at the top, then tap an area below to assign them.'))+' '+esc(areaName(a))+'" style="background:none;border:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;padding:8px 4px;text-align:start">'+esc(areaName(a))+'</button>':'<span class="t">'+esc(areaName(a))+'</span>';
+      var flash=S.planFlash===k;
+      return '<div class="it" data-plan-row="'+k+'"'+(ownRow?' data-own="1"':'')
+        +(assignMode?' data-assign="1" data-act="passign" data-k="'+k+'" role="button" tabindex="0" aria-label="'+esc(tr('Assign {name} here',{name:planEntryName(p,S.planSel)}))+' '+esc(areaName(a))+'"':'')
+        +' style="justify-content:space-between;flex-wrap:wrap;min-height:'+(assignMode?56:44)+'px'
+        +(ownRow||assignMode?';border-radius:14px;padding:6px 10px':'')
+        +(ownRow?';background:'+soft(rowCol):'')
+        +(assignMode?';outline:2px dashed '+(selCol||'var(--line)')+';outline-offset:-2px':'')
+        +(flash?';box-shadow:0 0 0 3px '+(selCol||rowCol||'var(--line)'):'')
+        +'">'+areaHtml+cell+timeHtml+(!assignMode&&isToday?markBtn(pk,areaName(a),canMark):'')+markInfo(pk)+(flash&&v?' <span class="pchip"'+planChipStyle(p,vm,v)+'>✓ '+esc(vName)+'</span>':'')+'</div>';
     }).join('')+'</div>';
   }
   return h+(p.kind==='shift'?setup+weeks:weeks+setup);
@@ -2158,8 +2178,8 @@ document.addEventListener('click',function(e){
   if(a==='sppick'){var takenSp=(DB.shiftPeople||[]).some(function(x){return x.c===d.c&&x.n!==S.shiftEdit});if(takenSp)S.msg=tr('That color is already taken. Please choose another one.');else{S.shiftColor=d.c;S.msg=''}render();return}
   if(a==='spedit'){var sx=(DB.shiftPeople||[])[+d.i];if(sx){S.shiftEdit=sx.n;S.spname=sx.n;S.shiftColor=sx.c;S.msg=''}render();return}
   if(a==='spcancel'){S.shiftEdit=null;S.spname='';S.shiftColor=null;S.msg='';render();return}
-  if(a==='psel'){var ps=curPlan();if(ps){S.planSel=S.planSel===d.v?null:d.v;ps.hl=S.planSel||'';S.msg=''}render();return}
-  if(a==='passign'){var pa2=curPlan();if(pa2&&isOwner()){if(!S.planSel){S.msg=tr('Tap a person at the top, then tap an area below to assign them.')}else{ensurePlanPeople(pa2);if(pa2.people.indexOf(S.planSel)<0)pa2.people.push(S.planSel);pa2.cells=pa2.cells||{};pa2.cells[d.k]=S.planSel;S.msg=''}}render();return}
+  if(a==='psel'){var ps=curPlan();if(ps){S.planSel=S.planSel===d.v?null:d.v;ps.hl=S.planSel||'';S.planFlash=null;S.msg=''}render();return}
+  if(a==='passign'){var pa2=curPlan();if(pa2&&isOwner()){if(!S.planSel){S.msg=tr('Tap a person at the top, then tap an area below to assign them.')}else{ensurePlanPeople(pa2);if(pa2.people.indexOf(S.planSel)<0)pa2.people.push(S.planSel);pa2.cells=pa2.cells||{};pa2.cells[d.k]=S.planSel;S.planFlash=d.k;S.msg=tr('{name} assigned to {area} ✓',{name:planEntryName(pa2,S.planSel),area:areaName(pa2.areas[+String(d.k).split('|')[1]]||'')})}}render();return}
   if(a==='paddp'){
     var pp=curPlan();
     if(pp&&pp.kind==='shift'){
@@ -2214,6 +2234,7 @@ document.addEventListener('click',function(e){
     render();window.scrollTo(0,0);return;
   }
 });
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.dataset&&e.target.dataset.assign){e.preventDefault();e.target.click()}});
 document.addEventListener('change',function(e){
   var t=e.target;
   if(t.id==='cp'&&t.files[0]){shrinkPhoto(t.files[0],900,function(url){DB.chat.push({id:uid('m'),who:S.v,img:url,ts:Date.now()});render();window.scrollTo(0,document.body.scrollHeight)});return}
