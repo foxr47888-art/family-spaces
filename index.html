@@ -126,6 +126,8 @@ body{background:radial-gradient(700px 460px at 100% -6%,rgba(18,181,152,.20),tra
 .btnp{background:linear-gradient(135deg,#14B898,#0B7A68 58%,#0A6656);box-shadow:0 12px 24px rgba(11,122,104,.30),inset 0 1px 0 rgba(255,255,255,.65)}
 .pb{background:#fff;border-color:#DCEAE3}
 .pb[aria-pressed="true"]{background:linear-gradient(135deg,#14B898,#0B7A68);color:#fff;border-color:rgba(255,255,255,.6)}
+.pb.personchip[aria-pressed="true"]{background:linear-gradient(135deg,#14B898,#0B7A68);color:#fff;border-color:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 18px rgba(11,122,104,.30)}
+.pb.personchip[aria-pressed="true"] .av{box-shadow:0 0 0 2px rgba(255,255,255,.9),inset 0 1px 0 rgba(255,255,255,.7)}
 .back{background:#fff;color:var(--acc);border-color:#DCEAE3}
 .note{background:#E7F4EE;border-color:#CFE8DC}
 .day{background:#fff;border-color:#E1EEE7}.day.today{border-color:#12B598;box-shadow:0 0 0 1px #12B598,var(--shadow)}
@@ -505,6 +507,10 @@ I18N.de["Tap an area, then pick a person from the list."]="Tippe auf einen Berei
 I18N.de["Tap to choose"]="Tippen zum Auswählen";I18N.ar["Tap to choose"]="اضغط للاختيار";
 I18N.de["Who takes {area}?"]="Wer übernimmt {area}?";I18N.ar["Who takes {area}?"]="من يأخذ {area}؟";
 I18N.de["Random (automatic)"]="Zufällig (automatisch)";I18N.ar["Random (automatic)"]="عشوائي (تلقائي)";
+I18N.de["Select the people, then press Random — the app distributes the areas."]="Wähle die Personen und drücke dann Zufällig – die App verteilt die Bereiche.";I18N.ar["Select the people, then press Random — the app distributes the areas."]="اختر الأشخاص، ثم اضغط عشوائي — والتطبيق يوزّع المناطق بنفسه.";
+I18N.de["Random — distribute areas"]="Zufällig — Bereiche verteilen";I18N.ar["Random — distribute areas"]="عشوائي — توزيع المناطق";
+I18N.de["Select at least one person first."]="Wähle zuerst mindestens eine Person.";I18N.ar["Select at least one person first."]="اختر شخصًا واحدًا على الأقل أولًا.";
+I18N.de["Distributed randomly ✓ The areas rotate every week."]="Zufällig verteilt ✓ Die Bereiche wechseln jede Woche.";I18N.ar["Distributed randomly ✓ The areas rotate every week."]="تم التوزيع عشوائيًا ✓ المناطق تتبدّل كل أسبوع.";
 I18N.de["{area}: automatic ✓"]="{area}: automatisch ✓";I18N.ar["{area}: automatic ✓"]="{area}: تلقائي ✓";
 I18N.de["{area}: nobody ✓"]="{area}: niemand ✓";I18N.ar["{area}: nobody ✓"]="{area}: لا أحد ✓";
 I18N.de["Shifts"]="Schichten";I18N.ar["Shifts"]="الورديات";
@@ -1705,6 +1711,12 @@ function planEntryColor(p,e){var m=planEntryMember(p,e);if(m)return m.c;if(!e)re
 function planSeesColor(m){return isOwner()||(m&&m.id===S.v)}
 function planChipStyle(p,m,e,extra){var c=planSeesColor(m)?planEntryColor(p,e):null;return ' style="'+(c?'background:'+soft(c)+';color:'+ink(soft(c)):'background:var(--card);color:var(--ink)')+(extra||'')+'"'}
 function planAv(m,size){if(!m)return '';if(planSeesColor(m))return av(m.id,size);return '<span class="av" style="background:#E5E7EB;color:#4B5563;width:'+size+'px;height:'+size+'px" aria-hidden="true">'+esc((m.n||'?')[0])+'</span>'}
+/* person chip exactly like Create-calendar "Who takes part?": pill + initial
+   avatar in the person's own colour; selected = teal/green filled, white text.
+   No inline background, so .pb[aria-pressed="true"] (teal) always wins. */
+function planEntryAv(p,e,size){var m=planEntryMember(p,e);if(m)return planAv(m,size);var c=isOwner()?planEntryColor(p,e):null;return '<span class="av" style="background:'+(c?soft(c):'#E5E7EB')+';color:'+(c?ink(soft(c)):'#4B5563')+';width:'+size+'px;height:'+size+'px" aria-hidden="true">'+esc((planEntryName(p,e)||'?')[0])+'</span>'}
+function planParts(p,entries){if(!S.planParts||S.planParts.id!==p.id)S.planParts={id:p.id,list:(p.people||[]).filter(function(e){return !entries||entries.indexOf(e)>-1})};if(entries)S.planParts.list=S.planParts.list.filter(function(e){return entries.indexOf(e)>-1});return S.planParts.list}
+function planPersonChip(p,e,act,attrs,sel){var mm=planEntryMember(p,e);return '<button class="pb personchip" data-act="'+act+'" '+attrs+' aria-pressed="'+!!sel+'">'+planEntryAv(p,e,20)+' '+esc(planEntryName(p,e))+(mm&&mm.demo?' ('+esc(tr('demo'))+')':'')+(sel?' ✓':'')+'</button>'}
 function ensurePlanPeople(p){
   if(p.kind==='shift'){ensureShiftPeople();return p.people}
   if(!Array.isArray(p.people))p.people=[];
@@ -1732,14 +1744,15 @@ function planView(p){
   h+=o?'<input class="in" style="font-weight:700;font-size:20px;margin:6px 0" data-pf="title" aria-label="'+esc(tr('Plan title'))+'" value="'+esc(planTitle(p))+'"><textarea class="in" style="min-height:96px;padding:10px;width:100%" data-pf="notes" aria-label="'+esc(tr('Rules'))+'">'+esc(knownName(p.notes||''))+'</textarea>'
       :'<h1>'+esc(planTitle(p))+'</h1><p class="m" style="white-space:pre-line">'+esc(p.notes)+'</p>';
   if(p.kind!=='shift'&&o){
-    /* owner: every family member (demo included) as a tappable chip at the
-       top — tap a person, then tap an area below to assign them */
+    /* owner: participant selection like Create-calendar "Who takes part?" —
+       unlimited multi-select chips (green when selected), then Random distributes */
     var topEntries=pickerMembers().map(function(m){return m.id});
     planPeopleVisible(p).forEach(function(e){if(topEntries.indexOf(e)<0)topEntries.push(e)});
-    h+='<div class="lab">'+esc(tr('Family members — tap to assign'))+'</div><div class="seg" aria-label="'+esc(tr('Family members — tap to assign'))+'">'
-      +topEntries.map(function(e){var mm=planEntryMember(p,e),sel=S.planSel===e;
-        return '<button class="pb" data-act="psel" data-v="'+esc(e)+'" aria-pressed="'+sel+'"'+planChipStyle(p,mm,e,sel?';outline:3px solid var(--ink);outline-offset:1px':'')+'">'+planAv(mm,20)+esc(planEntryName(p,e))+(mm&&mm.demo?' ('+esc(tr('demo'))+')':'')+(sel?' ✓':'')+'</button>'}).join('')
-      +'</div><p class="m" role="status" style="margin:4px 0 0'+(S.planSel?';font-weight:750;color:var(--ink)':'')+'">'+esc(tr('Tap an area, then pick a person from the list.'))+'</p>'+msgBox();
+    var parts=planParts(p,topEntries);
+    h+='<div class="lab">'+esc(tr('Who takes part?'))+'</div><div class="seg" aria-label="'+esc(tr('Who takes part?'))+'">'
+      +topEntries.map(function(e){return planPersonChip(p,e,'psel','data-v="'+esc(e)+'"',parts.indexOf(e)>-1)}).join('')
+      +'</div><button class="btnp" data-act="prandom" style="margin:2px 0 6px">🎲 '+esc(tr('Random — distribute areas'))+'</button>'
+      +'<p class="m" role="status" style="margin:4px 0 0">'+esc(tr('Select the people, then press Random — the app distributes the areas.'))+' '+esc(tr('Tap an area, then pick a person from the list.'))+'</p>'+msgBox();
   }else{
     h+='<div class="seg" aria-label="People in this plan">'+planPeopleVisible(p).map(function(e){var mm=p.kind==='shift'?null:planEntryMember(p,e);
       if(p.kind==='shift'){var sx=shiftPersonByName(e);return '<span class="pchip"'+(sx?' style="background:'+soft(sx.c)+';color:'+ink(soft(sx.c))+'"':'')+'>'+esc(e)+'</span>'}
@@ -1758,7 +1771,7 @@ function planView(p){
     }else{
       setup+='<h2>'+esc(tr('Names (type anyone, they do not need an account)'))+'</h2><div class="card col"><div class="seg">'
         +(p.people.map(function(e,i){var mm=planEntryMember(p,e);if(mm&&!displayMember(mm))return '';var nm=planEntryName(p,e);return '<span style="display:inline-flex;gap:4px"><button class="pb"'+planChipStyle(p,mm,e)+' data-act="phl" data-i="'+i+'" aria-pressed="'+(p.hl===e)+'">'+planAv(mm,18)+' '+esc(nm)+(mm&&mm.demo?' ('+esc(tr('demo'))+')':'')+'</button><button class="pb" data-act="prmp" data-i="'+i+'" aria-label="'+esc(tr('Remove'))+' '+esc(nm)+'">✕</button></span>'}).join('')||'<span class="m">'+esc(tr('No names yet.'))+'</span>')
-        +'</div><div style="display:flex;gap:8px"><input id="pp" class="in" placeholder="'+esc(tr('Add a name'))+'" aria-label="'+esc(tr('Name to add'))+'" value="'+esc(S.pp||'')+'"><button class="pb" data-act="paddp">'+esc(tr('Add'))+'</button></div><p class="m" style="margin:0">'+esc(tr('Tap a person at the top, then tap an area below to assign them.'))+'</p></div>';
+        +'</div><div style="display:flex;gap:8px"><input id="pp" class="in" placeholder="'+esc(tr('Add a name'))+'" aria-label="'+esc(tr('Name to add'))+'" value="'+esc(S.pp||'')+'"><button class="pb" data-act="paddp">'+esc(tr('Add'))+'</button></div><p class="m" style="margin:0">'+esc(tr('Select the people, then press Random — the app distributes the areas.'))+'</p></div>';
     }
       +'<h2>'+esc(tr(p.kind==='shift'?'Shifts':'Areas'))+'</h2><div class="card col">'
       +p.areas.map(function(a,i){return '<div class="it" style="justify-content:space-between"><span class="t">'+esc(areaName(a))+'</span><button class="pb" data-act="prma" data-i="'+i+'" aria-label="'+esc(tr('Remove'))+' '+esc(areaName(a))+'">✕</button></div>'}).join('')
@@ -1801,10 +1814,9 @@ function planView(p){
         planPeopleVisible(p).forEach(function(e){if(pickEntries.indexOf(e)<0)pickEntries.push(e)});
         picker='<div data-plan-picker="'+k+'" style="border:2px dashed var(--line);border-radius:14px;padding:10px;margin:2px 0 6px">'
           +'<div class="lab" style="margin-top:0">'+esc(tr('Who takes {area}?',{area:areaName(a)}))+'</div><div class="seg" style="margin:0">'
-          +pickEntries.map(function(e){var mm=planEntryMember(p,e),cur=p.cells[k]===e;
-            return '<button class="pb" data-act="ppickperson" data-k="'+k+'" data-v="'+esc(e)+'" aria-pressed="'+cur+'"'+planChipStyle(p,mm,e,cur?';outline:3px solid var(--ink);outline-offset:1px':'')+'>'+planAv(mm,20)+esc(planEntryName(p,e))+(mm&&mm.demo?' ('+esc(tr('demo'))+')':'')+(cur?' ✓':'')+'</button>'}).join('')
-          +'<button class="pb" data-act="ppickrandom" data-k="'+k+'" aria-pressed="'+(p.cells[k]===undefined)+'">🎲 '+esc(tr('Random (automatic)'))+(p.cells[k]===undefined?' ✓':'')+'</button>'
-          +'<button class="pb" data-act="ppicknone" data-k="'+k+'" aria-pressed="'+(p.cells[k]==='-')+'">'+esc(tr('Nobody'))+(p.cells[k]==='-'?' ✓':'')+'</button>'
+          +pickEntries.map(function(e){return planPersonChip(p,e,'ppickperson','data-k="'+k+'" data-v="'+esc(e)+'"',p.cells[k]===e)}).join('')
+          +'<button class="pb personchip" data-act="ppickrandom" data-k="'+k+'" aria-pressed="'+(p.cells[k]===undefined)+'">🎲 '+esc(tr('Random (automatic)'))+(p.cells[k]===undefined?' ✓':'')+'</button>'
+          +'<button class="pb personchip" data-act="ppicknone" data-k="'+k+'" aria-pressed="'+(p.cells[k]==='-')+'">'+esc(tr('Nobody'))+(p.cells[k]==='-'?' ✓':'')+'</button>'
           +'</div><div style="display:flex;gap:4px;align-items:center;margin-top:8px"><input type="time" data-pf="tstart" data-k="'+k+'" aria-label="'+esc(tr('Start'))+' '+esc(areaName(a))+'" value="'+esc(pt.time||'')+'" style="max-width:118px"><span>–</span><input type="time" data-pf="tend" data-k="'+k+'" aria-label="'+esc(tr('End'))+' '+esc(areaName(a))+'" value="'+esc(pt.end||'')+'" style="max-width:118px"></div></div>';
       }
       var rowHtml='<div class="it" data-plan-row="'+k+'"'+(ownRow?' data-own="1"':'')
@@ -2187,20 +2199,37 @@ document.addEventListener('click',function(e){
     if(tx){DB.chat.push({id:uid('m'),who:S.v,text:tx,ts:Date.now()});S.cm='';render();window.scrollTo(0,document.body.scrollHeight)}
     return;
   }
-  if(a==='openplan'){S.tab='pl';S.plan=d.id;S.planSel=null;S.planPick=null;render();window.scrollTo(0,0);return}
-  if(a==='pback'){S.plan=null;S.planSel=null;S.planPick=null;render();return}
+  if(a==='openplan'){S.tab='pl';S.plan=d.id;S.planSel=null;S.planPick=null;S.planParts=null;render();window.scrollTo(0,0);return}
+  if(a==='pback'){S.plan=null;S.planSel=null;S.planPick=null;S.planParts=null;render();return}
   if(a==='newplan'){
     S.tab='pl';var sh=d.v==='shift';
     var np2={id:uid('p'),kind:sh?'shift':'rot',title:sh?'Shift plan':'Cleaning plan',notes:sh?'':'Everyone is responsible for one area per week.\nAreas change on Sundays.\nHand over areas clean and tidy.',areas:sh?['Day shift','Mid shift','Night shift']:['Small bathroom','Big bathroom','Living room + hallway','Trash'],people:sh?(ensureShiftPeople(),DB.shiftPeople.map(function(x){return x.n})):[],start:mondayStr(),n:sh?7:4,unit:sh?'day':'week',off:0,cells:{},hl:''};
-    DB.plans.push(np2);S.plan=np2.id;render();window.scrollTo(0,0);return;
+    DB.plans.push(np2);S.plan=np2.id;S.planParts=null;render();window.scrollTo(0,0);return;
   }
   if(a==='sppick'){var takenSp=(DB.shiftPeople||[]).some(function(x){return x.c===d.c&&x.n!==S.shiftEdit});if(takenSp)S.msg=tr('That color is already taken. Please choose another one.');else{S.shiftColor=d.c;S.msg=''}render();return}
   if(a==='spedit'){var sx=(DB.shiftPeople||[])[+d.i];if(sx){S.shiftEdit=sx.n;S.spname=sx.n;S.shiftColor=sx.c;S.msg=''}render();return}
   if(a==='spcancel'){S.shiftEdit=null;S.spname='';S.shiftColor=null;S.msg='';render();return}
-  if(a==='psel'){var ps=curPlan();if(ps){S.planSel=S.planSel===d.v?null:d.v;ps.hl=S.planSel||'';S.planFlash=null;S.msg=''}render();return}
+  if(a==='psel'){var ps=curPlan();if(ps&&isOwner()){ensurePlanPeople(ps);var pl=planParts(ps);var pi=pl.indexOf(d.v);if(pi>-1)pl.splice(pi,1);else pl.push(d.v);S.planSel=pi>-1?null:d.v;S.planFlash=null;S.msg=''}render();return}
+  if(a==='prandom'){var pr=curPlan();if(pr&&isOwner()&&pr.kind!=='shift'){ensurePlanPeople(pr);var sel=planParts(pr).slice();
+    if(!sel.length){S.msg=tr('Select at least one person first.')}
+    else{for(var si=sel.length-1;si>0;si--){var sj=Math.floor(Math.random()*(si+1)),st=sel[si];sel[si]=sel[sj];sel[sj]=st}
+      pr.people=sel.slice();pr.off=0;pr.hl='';pr.cells={};
+      /* fair greedy: least-loaded person first, never the same area two
+         weeks in a row (if >1 person); extra people rest in rotation */
+      var counts={},prevW=[];
+      for(var wb=0;wb<pr.n;wb++){var thisW=[],usedW={};
+        for(var aj=0;aj<pr.areas.length;aj++){
+          var cand=sel.filter(function(e){return sel.length<2||prevW[aj]!==e});
+          var fresh=cand.filter(function(e){return !usedW[e]});
+          if(fresh.length)cand=fresh;
+          cand.sort(function(x,y){return ((counts[x]||0)-(counts[y]||0))||(sel.indexOf(x)-sel.indexOf(y))});
+          var pick=cand[0];pr.cells[wb+'|'+aj]=pick;thisW[aj]=pick;usedW[pick]=1;counts[pick]=(counts[pick]||0)+1}
+        prevW=thisW}
+      S.planParts={id:pr.id,list:sel.slice()};S.planSel=null;S.planPick=null;S.planFlash=null;
+      S.msg=tr('Distributed randomly ✓ The areas rotate every week.')}}render();return}
   if(a==='ppick'){if(curPlan()&&isOwner()){S.planPick=S.planPick===d.k?null:d.k;S.planFlash=null;S.msg=''}render();return}
   if(a==='ppickperson'||a==='ppickrandom'||a==='ppicknone'){var pa2=curPlan();if(pa2&&isOwner()){ensurePlanPeople(pa2);pa2.cells=pa2.cells||{};var ar2=areaName(pa2.areas[+String(d.k).split('|')[1]]||'');
-    if(a==='ppickperson'){if(pa2.people.indexOf(d.v)<0)pa2.people.push(d.v);pa2.cells[d.k]=d.v;S.planSel=d.v;pa2.hl=d.v;S.msg=tr('{name} assigned to {area} ✓',{name:planEntryName(pa2,d.v),area:ar2})}
+    if(a==='ppickperson'){if(pa2.people.indexOf(d.v)<0)pa2.people.push(d.v);pa2.cells[d.k]=d.v;S.planSel=d.v;pa2.hl=d.v;var pp2=planParts(pa2);if(pp2.indexOf(d.v)<0)pp2.push(d.v);S.msg=tr('{name} assigned to {area} ✓',{name:planEntryName(pa2,d.v),area:ar2})}
     else if(a==='ppickrandom'){delete pa2.cells[d.k];S.msg=tr('{area}: automatic ✓',{area:ar2})}
     else{pa2.cells[d.k]='-';S.msg=tr('{area}: nobody ✓',{area:ar2})}
     S.planPick=null;S.planFlash=d.k}render();return}
@@ -2227,7 +2256,7 @@ document.addEventListener('click',function(e){
       }
       render();return;
     }
-    var nm2=(S.pp||'').trim();if(nm2){var ent=planEntryNorm(pp,nm2);if(pp.people.indexOf(ent)<0)pp.people.push(ent);S.planSel=ent}S.pp='';render();return}
+    var nm2=(S.pp||'').trim();if(nm2){var ent=planEntryNorm(pp,nm2);if(pp.people.indexOf(ent)<0)pp.people.push(ent);S.planSel=ent;var pp3=planParts(pp);if(pp3.indexOf(ent)<0)pp3.push(ent)}S.pp='';render();return}
   if(a==='prmp'){
     var p3=curPlan();
     if(p3&&p3.kind==='shift'){
@@ -2241,7 +2270,7 @@ document.addEventListener('click',function(e){
         S.msg=tr('Shift person removed.');}
       render();return;
     }
-    var g=p3.people.splice(+d.i,1)[0];if(p3.hl===g)p3.hl='';if(S.planSel===g)S.planSel=null;render();return}
+    var g=p3.people.splice(+d.i,1)[0];if(p3.hl===g)p3.hl='';if(S.planSel===g)S.planSel=null;if(S.planParts&&S.planParts.id===p3.id)S.planParts.list=S.planParts.list.filter(function(e){return e!==g});render();return}
   if(a==='phl'){var p4=curPlan(),nm3=p4.people[+d.i];p4.hl=p4.hl===nm3?'':nm3;if(p4.kind!=='shift')S.planSel=p4.hl||null;render();return}
   if(a==='padda'){var p5=curPlan(),ar=(S.pa||'').trim();if(ar)p5.areas.push(ar);S.pa='';render();return}
   if(a==='prma'){var p6=curPlan();p6.areas.splice(+d.i,1);p6.cells={};render();return}
