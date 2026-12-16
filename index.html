@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Family Spaces – Kalender</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F9A8D4">
+<meta name="theme-color" content="#0B7A68">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -109,6 +109,66 @@ nav button[aria-current="true"]{color:var(--acc);background:linear-gradient(145d
 @keyframes splashFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-5px) scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.splash-card,.splash-logo{animation:none}#splash{transition:none}}
 @media (min-width:760px){.w{max-width:640px}nav{left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 20px))}nav div{max-width:640px}}
+
+/* ===== modern teal/coral redesign (reference look) ===== */
+:root{color-scheme:light;--bg:#EDF5F1;--card:#FFFFFF;--card2:#F2F8F5;--ink:#12312C;--mut:#5E7A71;--line:#DCEAE3;--acc:#0B7A68;--acc2:#FF7A66;--mint:#12B598;--on:#fff;--soft:#E2F2EC;--danger:#D6455B;--shadow:0 10px 28px rgba(11,90,75,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#EDF5F1;--card:#FFFFFF;--card2:#F2F8F5;--ink:#12312C;--mut:#5E7A71;--line:#DCEAE3;--acc:#0B7A68;--acc2:#FF7A66;--mint:#12B598;--on:#fff;--soft:#E2F2EC;--danger:#D6455B;--shadow:0 10px 28px rgba(11,90,75,.10)}}
+body{background:radial-gradient(700px 460px at 100% -6%,rgba(18,181,152,.20),transparent 60%),radial-gradient(560px 420px at -10% 22%,rgba(255,122,102,.14),transparent 60%),linear-gradient(180deg,#F4FAF7,#E9F3EE)}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(700px 460px at 100% -6%,rgba(18,181,152,.20),transparent 60%),radial-gradient(560px 420px at -10% 22%,rgba(255,122,102,.14),transparent 60%),linear-gradient(180deg,#F4FAF7,#E9F3EE)}}
+.card{background:#fff;border:1px solid #E1EEE7;box-shadow:0 8px 22px rgba(11,90,75,.08)}
+.me{background:rgba(255,255,255,.92);border-color:#E1EEE7}
+.ic{filter:none;border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 14px rgba(0,0,0,.14),0 8px 16px rgba(11,90,75,.20)}
+.av{filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -6px 10px rgba(0,0,0,.15),0 6px 12px rgba(11,90,75,.18)}
+.logo{background:linear-gradient(145deg,#17C3A5,#0B7A68 55%,#0A5F53);box-shadow:0 16px 32px rgba(11,122,104,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.btnp{background:linear-gradient(135deg,#14B898,#0B7A68 58%,#0A6656);box-shadow:0 12px 24px rgba(11,122,104,.30),inset 0 1px 0 rgba(255,255,255,.65)}
+.pb{background:#fff;border-color:#DCEAE3}
+.pb[aria-pressed="true"]{background:linear-gradient(135deg,#14B898,#0B7A68);color:#fff;border-color:rgba(255,255,255,.6)}
+.back{background:#fff;color:var(--acc);border-color:#DCEAE3}
+.note{background:#E7F4EE;border-color:#CFE8DC}
+.day{background:#fff;border-color:#E1EEE7}.day.today{border-color:#12B598;box-shadow:0 0 0 1px #12B598,var(--shadow)}
+.mg{background:#fff;border-color:#E1EEE7}
+.mc{border-color:#EDF3EF}.mc.td{box-shadow:inset 0 0 0 2px #0B7A68}
+.done .donebtn{background:linear-gradient(135deg,#14B898,#0B7A68)}
+.dot{filter:none}.sw{filter:none}.pchip{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 5px 12px rgba(11,90,75,.14)}
+.nbadge{background:#FF7A66}
+nav{background:linear-gradient(160deg,rgba(24,58,51,.96),rgba(13,38,33,.97));border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(8,45,38,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+nav button{color:rgba(255,255,255,.72)}
+nav button[aria-current="true"]{color:#fff;background:linear-gradient(145deg,rgba(20,184,152,.95),rgba(11,122,104,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 18px rgba(0,0,0,.25)}
+#splash{background:radial-gradient(620px 480px at 12% 4%,rgba(255,122,102,.55),transparent 64%),radial-gradient(680px 520px at 96% 12%,rgba(18,181,152,.65),transparent 62%),linear-gradient(155deg,#0E8A74,#0A5F53 62%,#083F37)}
+@media (prefers-color-scheme:dark){#splash{background:radial-gradient(620px 480px at 12% 4%,rgba(255,122,102,.55),transparent 64%),radial-gradient(680px 520px at 96% 12%,rgba(18,181,152,.65),transparent 62%),linear-gradient(155deg,#0E8A74,#0A5F53 62%,#083F37)}}
+.splash-card{background:rgba(255,255,255,.92);color:#12312C}
+@media (prefers-color-scheme:dark){.splash-card{background:rgba(255,255,255,.92)}}
+.splash-logo{background:linear-gradient(145deg,#17C3A5,#0B7A68 55%,#FF7A66 130%);box-shadow:0 18px 36px rgba(8,63,55,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+.splash-credit{color:#0B7A68;background:#E7F4EE}
+/* hero */
+.heroCal{margin:14px 0 14px;padding:16px;border-radius:30px;color:#fff;background:radial-gradient(420px 300px at 110% -20%,rgba(255,255,255,.28),transparent 55%),radial-gradient(360px 300px at -10% 115%,rgba(255,122,102,.35),transparent 58%),linear-gradient(150deg,#15B79B,#0B7A68 55%,#0A6355);box-shadow:0 22px 44px rgba(11,122,104,.32),inset 0 1px 0 rgba(255,255,255,.45)}
+.heroTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.heroTop .ht{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.heroTop .hm{font-size:13px;color:rgba(255,255,255,.85)}
+.heroGrid{display:flex;gap:12px;align-items:stretch}
+.miniCal{flex:1.25;background:#fff;color:#12312C;border-radius:22px;padding:12px 12px 10px;box-shadow:0 14px 30px rgba(6,55,46,.25),inset 0 1px 0 #fff}
+.miniHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.miniHead .mm{font-weight:800;font-size:15px}
+.todayPill{background:linear-gradient(135deg,#FF8A75,#FF6B57);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 12px rgba(255,107,87,.35);white-space:nowrap}
+.miniGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.miniGrid .mh2{font-size:10px;color:#7A948A;font-weight:700;padding:2px 0}
+.miniDay{position:relative;border:0;background:none;font:inherit;font-size:13px;color:#2A4A42;min-height:34px;border-radius:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0 5px}
+.miniDay:active{background:#E7F4EE}
+.miniDay.td{background:linear-gradient(160deg,#14B898,#0B7A68);color:#fff;font-weight:850;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 16px rgba(11,122,104,.35)}
+.miniDots{position:absolute;bottom:3px;display:flex;gap:3px;justify-content:center}
+.miniDots i{width:5px;height:5px;border-radius:50%;display:block}
+.miniDay.td .miniDots i{background:#fff!important}
+.glassRows{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.glassRow{flex:1;display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);color:#fff;text-align:start;font:inherit;cursor:pointer;width:100%}
+.glassRow .gt{font-weight:700;font-size:14px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.glassRow .gm{font-size:12px;color:rgba(255,255,255,.85)}
+.glassRow.doneRow .gt{text-decoration:line-through;opacity:.85}
+.gcheck{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid rgba(255,255,255,.85);background:rgba(255,255,255,.12);color:#0B7A68;font-weight:900;font-size:16px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.gcheck.on{background:#fff;border-color:#fff;box-shadow:0 6px 14px rgba(6,55,46,.3)}
+@media (max-width:430px){.heroCal{padding:12px}.heroGrid{gap:9px}.miniCal{flex:1.18;padding:10px 8px 8px}.glassRows{flex:.82;gap:8px}.glassRow{padding:8px 9px;border-radius:15px;gap:7px}.glassRow .gt{font-size:12.5px}.glassRow .gm{font-size:11px}.gcheck{width:24px;height:24px;border-radius:8px;font-size:14px}.miniDay{font-size:12px;min-height:30px}.miniHead .mm{font-size:13px}.todayPill{font-size:11px;padding:3px 8px}}
+.whiteBar{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:14px;background:#fff;border:1px solid #E1EEE7;border-radius:22px;font:inherit;color:inherit;text-align:start;cursor:pointer;box-shadow:0 10px 24px rgba(11,90,75,.09)}
+.whiteBar:active{transform:scale(.99)}
+.whiteBar .ic{width:46px;height:46px;border-radius:16px}
 </style>
 </head>
 <body>
@@ -134,7 +194,9 @@ var IC={food:'M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-2 6 0 8v10',shirt:'M8
 function ico(n,s,c){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[n]+'"/></svg>'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 var uidSeq=0;function uid(p){uidSeq++;var b=new Uint8Array(6);try{crypto.getRandomValues(b)}catch(e){for(var i=0;i<6;i++)b[i]=Math.floor(Math.random()*256)}var r='';b.forEach(function(x){r+=x.toString(36)});return p+Date.now().toString(36)+uidSeq.toString(36)+r}
-function ink(c){var r=parseInt(c.substr(1,2),16),g=parseInt(c.substr(3,2),16),b=parseInt(c.substr(5,2),16);return (0.299*r+0.587*g+0.114*b)>150?'#111':'#fff'}
+function vcol(c){return c&&/^#[0-9A-Fa-f]{6}$/.test(c)?c:'#5EEAD4'}
+function safeImgSrc(u){return u&&/^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(u)?u:null}
+function ink(c){c=vcol(c);var r=parseInt(c.substr(1,2),16),g=parseInt(c.substr(3,2),16),b=parseInt(c.substr(5,2),16);return (0.299*r+0.587*g+0.114*b)>150?'#111':'#fff'}
 function hx(h,s,l){s/=100;l/=100;var a=s*Math.min(l,1-l),f=function(n){var k=(n+h/30)%12,c=l-a*Math.max(Math.min(k-3,9-k,1),-1);return Math.round(255*c).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
 var PAL=[];for(var pi=0;pi<20;pi++){PAL.push(hx(pi*18,74,56),hx(pi*18,82,70))}
 var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -479,11 +541,58 @@ I18N.de["days"]="Tage";I18N.ar["days"]="أيام";
 I18N.de["Marked done"]="Als erledigt markiert";I18N.ar["Marked done"]="تم وضع علامة الإنجاز";
 I18N.de["Done by"]="Erledigt von";I18N.ar["Done by"]="أنجزها";
 I18N.de["marked done"]="als erledigt markiert";I18N.ar["marked done"]="وضع علامة الإنجاز";
+
+I18N.de["Delete account from this phone"]="Konto von diesem Handy löschen";I18N.ar["Delete account from this phone"]="حذف الحساب من هذا الهاتف";
+I18N.de["Remove {name} from this phone? They stay in the family and can sign in again with an invite code."]="{name} von diesem Handy entfernen? Die Person bleibt in der Familie und kann sich mit einem Einladungscode wieder anmelden.";I18N.ar["Remove {name} from this phone? They stay in the family and can sign in again with an invite code."]="إزالة {name} من هذا الهاتف؟ سيبقى في العائلة ويمكنه تسجيل الدخول مرة أخرى برمز دعوة.";
+I18N.de["This is the Owner account. Removing it from this phone means nobody can manage the family from this phone until the Owner joins again with an invite code."]="Dies ist das Inhaber-Konto. Wenn du es von diesem Handy entfernst, kann niemand die Familie von diesem Handy verwalten, bis der Inhaber mit einem Einladungscode wieder beitritt.";I18N.ar["This is the Owner account. Removing it from this phone means nobody can manage the family from this phone until the Owner joins again with an invite code."]="هذا حساب المالك. إزالته من هذا الهاتف تعني أنه لن يتمكن أحد من إدارة العائلة من هذا الهاتف حتى ينضم المالك مرة أخرى برمز دعوة.";
+I18N.de["Yes, remove from this phone"]="Ja, von diesem Handy entfernen";I18N.ar["Yes, remove from this phone"]="نعم، أزله من هذا الهاتف";
+I18N.de["Cancel"]="Abbrechen";I18N.ar["Cancel"]="إلغاء";
+I18N.de["Show removed accounts"]="Entfernte Konten anzeigen";I18N.ar["Show removed accounts"]="إظهار الحسابات المُزالة";
+I18N.de["Account removed from this phone."]="Konto von diesem Handy entfernt.";I18N.ar["Account removed from this phone."]="أُزيل الحساب من هذا الهاتف.";
+I18N.de["Delete member"]="Mitglied löschen";I18N.ar["Delete member"]="حذف العضو";
+I18N.de["Delete {name} from the family? This removes them on all phones. Their tasks become unassigned."]="{name} aus der Familie löschen? Die Person wird auf allen Handys entfernt. Ihre Aufgaben werden nicht mehr zugewiesen.";I18N.ar["Delete {name} from the family? This removes them on all phones. Their tasks become unassigned."]="حذف {name} من العائلة؟ سيُزال من جميع الهواتف وتصبح مهامه غير مسندة.";
+I18N.de["Yes, delete member"]="Ja, Mitglied löschen";I18N.ar["Yes, delete member"]="نعم، احذف العضو";
+I18N.de["Member deleted."]="Mitglied gelöscht.";I18N.ar["Member deleted."]="حُذف العضو.";
+I18N.de["The Owner cannot be deleted."]="Der Inhaber kann nicht gelöscht werden.";I18N.ar["The Owner cannot be deleted."]="لا يمكن حذف المالك.";
+I18N.de["Leave family"]="Familie verlassen";I18N.ar["Leave family"]="مغادرة العائلة";
+I18N.de["Leave this family? You will be removed on all phones and your tasks become unassigned."]="Diese Familie verlassen? Du wirst auf allen Handys entfernt und deine Aufgaben werden nicht mehr zugewiesen.";I18N.ar["Leave this family? You will be removed on all phones and your tasks become unassigned."]="مغادرة هذه العائلة؟ ستُزال من جميع الهواتف وتصبح مهامك غير مسندة.";
+I18N.de["Yes, leave family"]="Ja, Familie verlassen";I18N.ar["Yes, leave family"]="نعم، غادر العائلة";
+I18N.de["Deleted member"]="Gelöschtes Mitglied";I18N.ar["Deleted member"]="عضو محذوف";
+I18N.de["Unassigned"]="Nicht zugewiesen";I18N.ar["Unassigned"]="غير مسندة";
+I18N.de["Hide demo people"]="Demo-Personen ausblenden";I18N.ar["Hide demo people"]="إخفاء الأشخاص التجريبيين";
+I18N.de["Show demo people"]="Demo-Personen anzeigen";I18N.ar["Show demo people"]="إظهار الأشخاص التجريبيين";
+I18N.de["Demo people are not real accounts — only for trying the app."]="Demo-Personen sind keine echten Konten – nur zum Testen der App.";I18N.ar["Demo people are not real accounts — only for trying the app."]="الأشخاص التجريبيون ليسوا حسابات حقيقية — فقط لتجربة التطبيق.";
+I18N.de["Remove all demo people"]="Alle Demo-Personen entfernen";I18N.ar["Remove all demo people"]="إزالة كل الأشخاص التجريبيين";
+I18N.de["Remove all demo people from the family? You can restore them later in Settings."]="Alle Demo-Personen aus der Familie entfernen? Du kannst sie später in den Einstellungen wiederherstellen.";I18N.ar["Remove all demo people from the family? You can restore them later in Settings."]="إزالة كل الأشخاص التجريبيين من العائلة؟ يمكنك استعادتهم لاحقًا من الإعدادات.";
+I18N.de["Yes, remove demo people"]="Ja, Demo-Personen entfernen";I18N.ar["Yes, remove demo people"]="نعم، أزل الأشخاص التجريبيين";
+I18N.de["Restore demo people"]="Demo-Personen wiederherstellen";I18N.ar["Restore demo people"]="استعادة الأشخاص التجريبيين";
+I18N.de["Demo people restored."]="Demo-Personen wiederhergestellt.";I18N.ar["Demo people restored."]="تمت استعادة الأشخاص التجريبيين.";
+I18N.de["Demo people removed."]="Demo-Personen entfernt.";I18N.ar["Demo people removed."]="أُزيل الأشخاص التجريبيون.";
+I18N.de["Manage members"]="Mitglieder verwalten";I18N.ar["Manage members"]="إدارة الأعضاء";
+I18N.de["Families on this phone"]="Familien auf diesem Handy";I18N.ar["Families on this phone"]="العائلات على هذا الهاتف";
+I18N.de["Your families"]="Deine Familien";I18N.ar["Your families"]="عائلاتك";
+I18N.de["Switch family"]="Familie wechseln";I18N.ar["Switch family"]="تبديل العائلة";
+I18N.de["Families"]="Familien";I18N.ar["Families"]="العائلات";
+I18N.de["Create or join another family"]="Eine weitere Familie erstellen oder beitreten";I18N.ar["Create or join another family"]="إنشاء عائلة أخرى أو الانضمام إليها";
+I18N.de["You can create and join as many families as you like."]="Du kannst so viele Familien erstellen und beitreten, wie du möchtest.";I18N.ar["You can create and join as many families as you like."]="يمكنك إنشاء عائلات والانضمام إلى عائلات بقدر ما تريد.";
+I18N.de["Delete family from this phone"]="Familie von diesem Handy löschen";I18N.ar["Delete family from this phone"]="حذف العائلة من هذا الهاتف";
+I18N.de["Remove the {name} family from this phone? Other families on this phone stay. The family stays in the cloud and you can join again with an invite code."]="Die Familie {name} von diesem Handy entfernen? Andere Familien auf diesem Handy bleiben. Die Familie bleibt in der Cloud und du kannst mit einem Einladungscode wieder beitreten.";I18N.ar["Remove the {name} family from this phone? Other families on this phone stay. The family stays in the cloud and you can join again with an invite code."]="إزالة عائلة {name} من هذا الهاتف؟ تبقى العائلات الأخرى على هذا الهاتف. وتبقى العائلة في السحابة ويمكنك الانضمام مجددًا برمز دعوة.";
+I18N.de["Yes, remove this family"]="Ja, diese Familie entfernen";I18N.ar["Yes, remove this family"]="نعم، أزل هذه العائلة";
+I18N.de["Family removed from this phone."]="Familie von diesem Handy entfernt.";I18N.ar["Family removed from this phone."]="أُزيلت العائلة من هذا الهاتف.";
+I18N.de["This family is already on this phone. Sign in with your account below."]="Diese Familie ist bereits auf diesem Handy. Melde dich unten mit deinem Konto an.";I18N.ar["This family is already on this phone. Sign in with your account below."]="هذه العائلة موجودة أصلًا على هذا الهاتف. سجّل الدخول بحسابك بالأسفل.";
+I18N.de["Member"]="Mitglied";I18N.ar["Member"]="عضو";
+I18N.de["Erase this family from this phone? Other families stay."]="Diese Familie von diesem Handy löschen? Andere Familien bleiben.";I18N.ar["Erase this family from this phone? Other families stay."]="حذف هذه العائلة من هذا الهاتف؟ تبقى العائلات الأخرى.";
+I18N.de["Yes, erase this family"]="Ja, diese Familie löschen";I18N.ar["Yes, erase this family"]="نعم، احذف هذه العائلة";
+I18N.de["Erase this family & start over"]="Diese Familie löschen & neu starten";I18N.ar["Erase this family & start over"]="حذف هذه العائلة والبدء من جديد";
+I18N.de["This family was erased from this phone. Your other families are still here."]="Diese Familie wurde von diesem Handy gelöscht. Deine anderen Familien sind noch da.";I18N.ar["This family was erased from this phone. Your other families are still here."]="حُذفت هذه العائلة من هذا الهاتف. عائلاتك الأخرى ما زالت هنا.";
+I18N.de["Current family"]="Aktuelle Familie";I18N.ar["Current family"]="العائلة الحالية";
+I18N.de["Open"]="Öffnen";I18N.ar["Open"]="فتح";
+
 function tr(s,vars){var x=(LANG!=='en'&&I18N[LANG]&&I18N[LANG][s])||s;if(vars)Object.keys(vars).forEach(function(k){x=x.split('{'+k+'}').join(vars[k])});return x}
 function locale(){return LANG==='ar'?'ar':LANG==='de'?'de-DE':'en-GB'}
 var DAYNAMES={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],de:['So','Mo','Di','Mi','Do','Fr','Sa'],ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']};
 function dayName(i){return DAYNAMES[LANG][i]}
-function soft(c){if(!c||!/^#[0-9A-Fa-f]{6}$/.test(c))return c;var r=parseInt(c.substr(1,2),16),g=parseInt(c.substr(3,2),16),b=parseInt(c.substr(5,2),16),k=.34;
+function soft(c){c=vcol(c);var r=parseInt(c.substr(1,2),16),g=parseInt(c.substr(3,2),16),b=parseInt(c.substr(5,2),16),k=.14;
   r=Math.round(r+(255-r)*k);g=Math.round(g+(255-g)*k);b=Math.round(b+(255-b)*k);
   return '#'+[r,g,b].map(function(x){return x.toString(16).padStart(2,'0')}).join('').toUpperCase()}
 function knownName(n){return D_KNOWN.indexOf(n)>-1?tr(n):n}
@@ -521,21 +630,81 @@ function hashPw(s){var h1=5381,h2=52711;for(var i=0;i<s.length;i++){var c=s.char
    cloud sync section below) so every family phone sees the same
    calendars, tasks, plans and chat. */
 var KEY='family-spaces-v1';
-function blankDB(){return {v:1,family:null,members:[],invites:[],calendars:[],events:[],tasks:[],chat:[],plans:[],shiftPeople:[],doneMarks:{},session:null,seeded:false}}
-function load(){try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.v===1)return d}}catch(e){}return blankDB()}
+var REGKEY='family-spaces-families-v2';
+function blankDB(){return {v:1,family:null,members:[],invites:[],calendars:[],events:[],tasks:[],chat:[],plans:[],shiftPeople:[],doneMarks:{},demoRemoved:false,session:null,seeded:false}}
+/* Multi-family registry: a phone can hold as many families as the user
+   wants. Each family is an independent DB (members, calendars, tasks,
+   plans, chat, settings, invites, own Supabase sync code/session).
+   The old single-family storage (KEY) is migrated into the registry
+   automatically and kept as a mirror of the active family. */
+var REG={v:2,activeId:null,families:{}};
+function famIdFor(db){return db&&db.family&&db.family.code?'fam-'+db.family.code:uid('fam')}
+function loadRegistry(){
+  try{var raw=localStorage.getItem(REGKEY);if(raw){var r=JSON.parse(raw);
+    if(r&&r.v===2&&r.families&&typeof r.families==='object'){REG=r;
+      Object.keys(REG.families).forEach(function(k){var d=REG.families[k];
+        if(!d||d.v!==1||!d.family){delete REG.families[k];return}
+        d._fid=k;d.members=d.members||[];d.invites=d.invites||[];d.calendars=d.calendars||[];
+        d.events=d.events||[];d.tasks=d.tasks||[];d.chat=d.chat||[];d.plans=d.plans||[];
+        d.shiftPeople=d.shiftPeople||[];d.doneMarks=d.doneMarks||{}});
+      if(!REG.families[REG.activeId])REG.activeId=Object.keys(REG.families)[0]||null;
+      return REG}}}catch(e){}
+  /* migrate the old single family (e.g. Osman) without losing anything */
+  try{var old=localStorage.getItem(KEY);if(old){var d=JSON.parse(old);
+    if(d&&d.v===1&&d.family){d._fid=famIdFor(d);REG.families[d._fid]=d;REG.activeId=d._fid}}}catch(e){}
+  return REG;
+}
+loadRegistry();
+function familyList(){return Object.keys(REG.families).map(function(k){return REG.families[k]})
+  .sort(function(a,b){return ((a.family&&a.family.created)||0)-((b.family&&b.family.created)||0)})}
+function persistRegistry(){
+  try{localStorage.setItem(REGKEY,JSON.stringify(REG))}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}
+}
+function registerDB(db,makeActive){
+  if(!db||!db.family)return db;
+  if(!db._fid)db._fid=famIdFor(db);
+  REG.families[db._fid]=db;
+  if(makeActive!==false)REG.activeId=db._fid;
+  return db;
+}
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(DB))}
+  if(DB&&DB.family)registerDB(DB,true);
+  try{persistRegistry()}
   catch(e){saveFull(); }
   if(typeof scheduleSync==='function')scheduleSync();
 }
 function saveFull(){
   /* storage full (photos): drop oldest chat photo and retry */
   for(var i=0;i<DB.chat.length;i++){if(DB.chat[i].img){DB.chat[i].img=null;DB.chat[i].text=((DB.chat[i].text||'')+''+tr(' '+tr('[photo removed: storage full]'))+'').trim();break}}
-  try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e2){}
+  try{persistRegistry()}catch(e2){}
 }
-var DB=load();
-var S={screen:'start',step:'',tab:'ov',v:null,open:null,msg:'',sel:null,photo:null,inv:null,cc:null,plan:null,tv:'public',sw:null,signinId:null,confirmReset:false,shiftColor:null,shiftEdit:null};
+var DB=REG.activeId&&REG.families[REG.activeId]?REG.families[REG.activeId]:blankDB();
+var S={screen:'start',step:'',tab:'ov',v:null,open:null,msg:'',sel:null,photo:null,inv:null,cc:null,plan:null,tv:'public',sw:null,signinId:null,signinFid:null,confirmReset:false,confirmDelFamily:null,shiftColor:null,shiftEdit:null};
 if(DB.session&&DB.members.some(function(m){return m.id===DB.session})){S.v=DB.session;S.screen='app'}
+function switchFamily(fid){
+  var next=REG.families[fid];if(!next)return false;
+  if(DB&&DB.family)registerDB(DB,false);
+  DB=next;REG.activeId=fid;
+  if(typeof SYNC!=='undefined'){SYNC.lastTs=DB._syncTs||0;SYNC.pending=null;SYNC.timer&&clearTimeout(SYNC.timer)}
+  S.open=null;S.cc=null;S.plan=null;S.sw=null;S.confirmDelMember=null;S.confirmDelAcct=null;S.notifOpen=false;S.notifBanner='';
+  persistRegistry();
+  if(typeof pollSync==='function')pollSync();
+  return true;
+}
+function removeFamilyFromPhone(fid){
+  var gone=REG.families[fid];if(!gone)return false;
+  delete REG.families[fid];
+  try{var ra=removedAccts().filter(function(x){return x.indexOf(fid+':')!==0});setRemovedAccts(ra)}catch(e){}
+  if(DB===gone||REG.activeId===fid){
+    var rest=familyList();
+    DB=rest.length?rest[0]:blankDB();
+    REG.activeId=rest.length?DB._fid:null;
+    if(typeof SYNC!=='undefined'){SYNC.lastTs=DB._syncTs||0;SYNC.pending=null}
+  }
+  persistRegistry();
+  return true;
+}
 
 /* ---------- cloud sync (Supabase, plain REST fetch) ----------
    Whole family state syncs as one JSON row via code-scoped Supabase
@@ -550,7 +719,7 @@ var SB_URL='https://oloyqpulwvjlgeqfosey.supabase.co';
 var SB_KEY='sb_publishable_ZVqAKFMP3-JY8HDVcMhrhw_sJldG1Ja';
 var SYNC={state:'local',timer:null,pushing:false,applying:false,pending:null,rpcMissingUntil:0,lastTs:(DB&&DB._syncTs)||0};
 function syncHash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)+':'+s.length}
-function syncPayload(ts){var c=JSON.parse(JSON.stringify(DB));delete c.session;delete c._pushedHash;c._syncTs=ts;return c}
+function syncPayload(ts){var c=JSON.parse(JSON.stringify(DB));delete c.session;delete c._pushedHash;delete c._fid;c._syncTs=ts;return c}
 function syncBodyHash(){var c=syncPayload(0);delete c._syncTs;return syncHash(JSON.stringify(c))}
 function syncCodes(){if(!DB.family||!DB.family.code)return[];var out=[DB.family.code];DB.invites.forEach(function(x){if(!x.used&&out.indexOf(x.code)<0)out.push(x.code)});return out}
 function setSyncStatus(st){SYNC.state=st;var label=tr(st==='synced'?'☁ Synced':st==='syncing'?'☁ Syncing…':st==='offline'?'☁ Offline — will sync when back online':'☁ Cloud sync on');
@@ -597,21 +766,24 @@ function scheduleSync(){if(SYNC.applying||!DB.family||!DB.family.code||DB.family
   if(syncBodyHash()===DB._pushedHash)return;
   clearTimeout(SYNC.timer);SYNC.timer=setTimeout(pushSync,800)}
 function pushSync(){var codes=syncCodes();if(!codes.length||SYNC.pushing)return Promise.resolve(false);
-  var ts=Date.now(),payload=syncPayload(ts),hash=syncBodyHash();
+  var dbRef=DB,ts=Date.now(),payload=syncPayload(ts),hash=syncBodyHash();
   DB._syncTs=ts;SYNC.pushing=true;setSyncStatus('syncing');
   return Promise.all(codes.map(function(code){return upsertFamilyData(code,payload,ts)}))
-    .then(function(){SYNC.pushing=false;SYNC.lastTs=ts;DB._pushedHash=hash;saveLocal();setSyncStatus('synced');
-      if(syncBodyHash()!==DB._pushedHash)scheduleSync();return true})
+    .then(function(){SYNC.pushing=false;dbRef._pushedHash=hash;registerDB(dbRef,DB===dbRef);persistRegistry();
+      if(DB===dbRef){SYNC.lastTs=ts;setSyncStatus('synced');
+        if(syncBodyHash()!==DB._pushedHash)scheduleSync()}
+      return true})
     .catch(function(){SYNC.pushing=false;setSyncStatus('offline');return false})}
 function saveLocal(){SYNC.applying=true;try{save()}finally{SYNC.applying=false}}
 function typingNow(){var a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)}
-function applyRemote(data){var sess=DB.session;saveForm();
-  DB=data;DB.session=sess;SYNC.lastTs=data._syncTs||0;
+function applyRemote(data){var sess=DB.session,fid=DB._fid;saveForm();
+  DB=data;DB.session=sess;DB._fid=fid||famIdFor(DB);registerDB(DB,true);SYNC.lastTs=data._syncTs||0;
   DB._pushedHash=syncBodyHash();saveLocal();setSyncStatus('synced');ensureColors();checkAlerts();render()}
 function pollSync(){if(!DB.family||!DB.family.code||DB.family.demo||SYNC.pushing)return;
   if(SYNC.pending&&!typingNow()){var p=SYNC.pending;SYNC.pending=null;applyRemote(p);return}
+  var dbRef=DB;
   getFamilyData(DB.family.code)
-    .then(function(data){if(!data){pushSync();return}
+    .then(function(data){if(DB!==dbRef)return;if(!data){pushSync();return}
       var rts=data._syncTs||0;
       if(rts>SYNC.lastTs&&rts>(DB._syncTs||0)){
         if(typingNow())SYNC.pending=data;else applyRemote(data);return}
@@ -625,7 +797,13 @@ function joinRemote(code,vals){
     if(!data||!data.family){S.msg=tr('That code was not found. Check the code, make sure you are online, and ask the Owner for a fresh code if needed.');render();return}
     if(data.members.some(function(m){return m.username&&m.username.toLowerCase()===vals.un.toLowerCase()})){
       S.msg=tr('That email/username is already used in this family. Pick another, or sign in with it.');render();return}
-    var sess=null;DB=data;DB.session=sess;
+    var existing=familyList().filter(function(f){return f.family&&data.family&&
+      ((f.family.code&&data.family.code&&f.family.code===data.family.code)||
+       (f.invites||[]).some(function(x){return (data.invites||[]).some(function(y){return y.code===x.code})}))})[0];
+    if(existing){switchFamily(existing._fid);S.step='';S.screen='start';S.v=null;
+      S.msg=tr('This family is already on this phone. Sign in with your account below.');render();window.scrollTo(0,0);return}
+    if(DB&&DB.family)registerDB(DB,false);
+    DB=data;DB.session=null;DB._fid=famIdFor(DB);registerDB(DB,true);
     var iv=DB.invites.filter(function(x){return x.code.replace('-','')===code.replace('-','')})[0];
     if(iv)iv.used=true;
     var color=vals.sel;
@@ -654,7 +832,45 @@ window.addEventListener('offline',function(){setSyncStatus('offline')});
 function mem(id){return DB.members.filter(function(m){return m.id===id})[0]}
 function cal(id){return DB.calendars.filter(function(c){return c.id===id})[0]}
 function isOwner(){var m=mem(S.v);return !!m&&m.role==='owner'}
-function av(id,s){var m=mem(id);if(!m)return '';if(m.photo)return '<span class="av" style="width:'+s+'px;height:'+s+'px" aria-hidden="true"><img src="'+m.photo+'" alt=""></span>';return '<span class="av" style="background:'+soft(m.c)+';color:'+ink(soft(m.c))+';width:'+s+'px;height:'+s+'px" aria-hidden="true">'+esc((m.n||'?')[0])+'</span>'}
+/* local-only account registry: accounts removed from THIS phone (not synced) */
+var HKEY='family-spaces-removed-accounts',DKEY='family-spaces-hide-demo';
+function removedAccts(){try{var a=JSON.parse(localStorage.getItem(HKEY));if(Array.isArray(a))return a}catch(e){}return[]}
+function setRemovedAccts(a){try{localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
+function acctRemoved(fid,id){var ra=removedAccts();return ra.indexOf(fid+':'+id)>-1||ra.indexOf(id)>-1}
+function demoKey(fid){return DKEY+':'+(fid||(DB&&DB._fid)||'none')}
+function demoHidden(fid){try{var v=localStorage.getItem(demoKey(fid));if(v!==null)return v==='1';
+  return localStorage.getItem(DKEY)==='1'}catch(e){return false}}
+function setDemoHidden(v,fid){try{localStorage.setItem(demoKey(fid),v?'1':'0')}catch(e){}}
+/* remove a member from the family everywhere (synced via DB); owner protected */
+function deleteMember(id){
+  var m=mem(id);if(!m||m.role==='owner')return false;
+  DB.chat.forEach(function(x){if(x.who===id){x.whoName=m.n;x.whoColor=m.c}});
+  var myCals=DB.calendars.filter(function(c){return c.owner===id}).map(function(c){return c.id});
+  DB.events=DB.events.filter(function(e){return myCals.indexOf(e.cal)<0});
+  DB.calendars=DB.calendars.filter(function(c){return c.owner!==id});
+  DB.calendars.forEach(function(c){
+    if(c.members)c.members=c.members.filter(function(x){return x!==id});
+    if(c.order)c.order=c.order.filter(function(x){return x!==id});
+    if(Array.isArray(c.viewers))c.viewers=c.viewers.filter(function(x){return x!==id});
+    if(c.ov)for(var k in c.ov)if(c.ov[k]===id)delete c.ov[k];
+  });
+  DB.tasks.forEach(function(t){
+    if(t.who===id)t.who='';
+    if(t.by===id)t.by='';
+    if(t.doneBy===id){t.doneBy=null;t.doneByName=m.n}
+  });
+  (DB.plans||[]).forEach(function(pl){
+    if(pl.kind==='shift')return;
+    pl.people=(pl.people||[]).filter(function(n){return n!==m.n});
+    Object.keys(pl.cells||{}).forEach(function(k){if(pl.cells[k]===m.n)pl.cells[k]='-'});
+    if(pl.hl===m.n)pl.hl='';
+  });
+  DB.members=DB.members.filter(function(x){return x.id!==id});
+  if(DB.session===id)DB.session=null;
+  return true;
+}
+
+function av(id,s){var m=mem(id);if(!m)return '';if(safeImgSrc(m.photo))return '<span class="av" style="width:'+s+'px;height:'+s+'px" aria-hidden="true"><img src="'+esc(m.photo)+'" alt=""></span>';return '<span class="av" style="background:'+soft(m.c)+';color:'+ink(soft(m.c))+';width:'+s+'px;height:'+s+'px" aria-hidden="true">'+esc((m.n||'?')[0])+'</span>'}
 function takenC(c){return DB.members.some(function(m){return m.c===c})}
 /* every member (demo kids included) keeps one distinct color */
 function ensureColors(){DB.calendars.forEach(function(c){if(c.shared&&!c.chores&&c.time==='10:00'&&!c.end&&!c.timeSet)c.time=''});var used={};DB.members.forEach(function(m){
@@ -675,8 +891,9 @@ function markBtn(key,label,can){var m=doneMark(key);
   return '<button class="donebtn" data-act="markdone" data-k="'+esc(key)+'" data-label="'+esc(label||'')+'" aria-label="'+esc(tr(m?'Mark not done':'Mark done'))+'" aria-pressed="'+!!m+'" style="'+(m?'background:linear-gradient(135deg,#6EE7B7,#10B981);border-color:rgba(255,255,255,.7)':'')+'">'+(m?'✓':'')+'</button>'}
 /* ---------- notifications (in-app everywhere; device notification where supported) ---------- */
 var NKEY='family-spaces-notifs-v1';
-function notifStore(){try{var d=JSON.parse(localStorage.getItem(NKEY));if(d&&d.known)return d}catch(e){}return {known:{},read:{},init:0}}
-function notifSave(d){try{localStorage.setItem(NKEY,JSON.stringify(d))}catch(e){}}
+function notifKey(){return NKEY+':'+((DB&&DB._fid)||'none')+':'+(S.v||'none')}
+function notifStore(){try{var d=JSON.parse(localStorage.getItem(notifKey()));if(d&&d.known)return d}catch(e){}return {known:{},read:{},init:0}}
+function notifSave(d){try{localStorage.setItem(notifKey(),JSON.stringify(d))}catch(e){}}
 function myAlerts(){
   var out=[];if(!S.v||!mem(S.v))return out;
   DB.tasks.forEach(function(t){if(t.who===S.v&&!t.done&&seeT(t)){
@@ -747,7 +964,8 @@ function seedSharedAndEvents(){
   DB.seeded=true;
 }
 function joinSharedCals(memberId){DB.calendars.forEach(function(c){if(c.shared&&c.id!=='hol'&&c.members.indexOf(memberId)<0){c.members.push(memberId);if(c.auto)chg(c,memberId,1)}})}
-function addDemoKids(){
+function addDemoKids(force){
+  if(DB.demoRemoved&&!force)return;
   [['ahmed','Ahmed'],['sara','Sara'],['moh','Mohammed'],['ali','Ali']].forEach(function(k){
     if(!mem(k[0])){DB.members.push({id:k[0],n:k[1],c:PAL.filter(function(c){return !takenC(c)})[0]||'#5EEAD4',role:'member',demo:1,username:'',pw:'',photo:null});addPersonalCals(k[0]);joinSharedCals(k[0])}
   });
@@ -758,10 +976,10 @@ function newInvite(){var code=newCode();DB.invites.push({code:code,used:false});
 /* ---------- shared UI bits ---------- */
 function msgBox(){return S.msg?'<div class="note" role="alert">'+esc(S.msg)+'</div>':''}
 function field(id,label,ph,type,ac){return '<label class="lab" for="'+id+'">'+esc(tr(label))+'</label><input id="'+id+'" class="in" type="'+(type||'text')+'" placeholder="'+esc(tr(ph))+'" value="'+esc(S[id]||'')+'"'+(ac?' autocomplete="'+ac+'"':'')+'>'}
-function colorGrid(){return '<div class="cg" role="group" aria-label="'+esc(tr('Choose your color'))+'">'+PAL.map(function(c,i){var tk=takenC(c);return '<button type="button" class="sw'+(tk?' tk':'')+'" style="background:'+soft(c)+';color:'+ink(soft(c))+'" data-act="pick" data-c="'+c+'" aria-label="'+esc(tr('Color'))+' '+(i+1)+(tk?' ('+esc(tr('taken'))+')':'')+'" aria-pressed="'+(S.sel===c)+'">'+(S.sel===c?'✓':tk?'✕':'')+'</button>'}).join('')+'</div>'}
+function colorGrid(){return '<div class="cg" role="group" aria-label="'+esc(tr('Choose your color'))+'">'+PAL.map(function(c,i){var tk=false;return '<button type="button" class="sw'+(tk?' tk':'')+'" style="background:'+soft(c)+';color:'+ink(soft(c))+'" data-act="pick" data-c="'+c+'" aria-label="'+esc(tr('Color'))+' '+(i+1)+(tk?' ('+esc(tr('taken'))+')':'')+'" aria-pressed="'+(S.sel===c)+'">'+(S.sel===c?'✓':tk?'✕':'')+'</button>'}).join('')+'</div>'}
 function photoField(){
-  var prev=S.photo?'<span class="av" style="width:52px;height:52px"><img src="'+S.photo+'" alt="'+esc(tr('Your photo'))+'"></span>':'<span class="av" style="width:52px;height:52px;background:var(--soft);color:var(--acc)">'+ico('img',20)+'</span>';
-  return '<div class="lab">Your photo (optional)</div><label class="pb" for="pf" style="min-height:60px">'+prev+'<span>'+(S.photo?'Change photo':'Add a photo')+'</span></label><input id="pf" type="file" accept="image/*" hidden>';
+  var prev=safeImgSrc(S.photo)?'<span class="av" style="width:52px;height:52px"><img src="'+esc(S.photo)+'" alt="'+esc(tr('Your photo'))+'"></span>':'<span class="av" style="width:52px;height:52px;background:var(--soft);color:var(--acc)">'+ico('img',20)+'</span>';
+  return '<div class="lab">'+esc(tr('Your photo (optional)'))+'</div><label class="pb" for="pf" style="min-height:60px">'+prev+'<span>'+esc(tr(S.photo?'Change photo':'Add a photo'))+'</span></label><input id="pf" type="file" accept="image/*" hidden>';
 }
 function accountFields(){
   return field('un','Email or username','e.g. sara or sara@mail.com','text','username')
@@ -784,9 +1002,63 @@ function inviteView(){
   var wa='https://wa.me/?text='+encodeURIComponent(tr('Join our family on Family Spaces! Open the app, tap “Join a family” and enter this code:')+' '+S.inv);
   return '<div class="hero"><h1 style="margin:0">'+esc(tr('Invite your family'))+'</h1><p class="m">'+esc(tr('Send this code to each person (WhatsApp works great). Every code is random and works once — make a new one for the next person. They open the app on their own phone, tap “Join a family” and enter the code — the family then syncs between all your phones automatically.'))+'</p></div>'
     +'<div class="card col" style="align-items:center;gap:14px">'+qr+'<div class="code">'+esc(S.inv)+'</div>'
-    +'<div class="seg" style="justify-content:center;margin:0"><button class="pb" data-act="copy">Copy code</button><a class="pb" href="'+wa+'" target="_blank" rel="noopener">Send on WhatsApp</a><button class="pb" data-act="newinv">New random code</button></div></div>'
+    +'<div class="seg" style="justify-content:center;margin:0"><button class="pb" data-act="copy">'+esc(tr('Copy code'))+'</button><a class="pb" href="'+wa+'" target="_blank" rel="noopener">'+esc(tr('Send on WhatsApp'))+'</a><button class="pb" data-act="newinv">'+esc(tr('New random code'))+'</button></div></div>'
     +msgBox()+'<button class="btnp" data-act="done">'+esc(tr('Continue'))+'</button>'
     +'<p class="m" style="text-align:center">'+esc(tr('Tip for trying it on this phone: after Continue, tap Switch, then “Join a family” and enter the code as one of the kids.'))+'</p>';
+}
+function avFor(m,size){
+  if(!m)return '';
+  if(safeImgSrc(m.photo))return '<span class="av" style="width:'+size+'px;height:'+size+'px" aria-hidden="true"><img src="'+esc(m.photo)+'" alt=""></span>';
+  return '<span class="av" style="background:'+soft(m.c)+';color:'+ink(soft(m.c))+';width:'+size+'px;height:'+size+'px" aria-hidden="true">'+esc((m.n||'?')[0])+'</span>';
+}
+function familySections(){
+  var fams=familyList();
+  if(!fams.length)return '';
+  var h='<h2>'+esc(tr('Families on this phone'))+'</h2>';
+  fams.forEach(function(f){
+    var fid=f._fid;
+    h+='<h2 style="margin-top:18px">'+esc(f.family.name)+'</h2>';
+    if(S.confirmDelFamily===fid){
+      h+='<div class="card col"><div class="t">'+esc(f.family.name)+'</div><p class="m" style="margin:0">'
+        +esc(tr('Remove the {name} family from this phone? Other families on this phone stay. The family stays in the cloud and you can join again with an invite code.',{name:f.family.name}))
+        +'</p><div class="seg" style="margin:0"><button class="pb danger" data-act="delfamily" data-fid="'+esc(fid)+'">'+esc(tr('Yes, remove this family'))+'</button>'
+        +'<button class="pb" data-act="cancelfamily">'+esc(tr('Cancel'))+'</button></div></div>';
+    }
+    f.members.filter(function(m){return !m.demo&&!acctRemoved(fid,m.id)}).forEach(function(m){
+      var key=fid+':'+m.id;
+      if(S.confirmDelAcct===key){
+        h+='<div class="card col"><div class="t">'+esc(m.n)+(m.role==='owner'?' ('+esc(tr('Owner'))+')':'')+' · '+esc(f.family.name)+'</div><p class="m" style="margin:0">'
+          +esc(tr('Remove {name} from this phone? They stay in the family and can sign in again with an invite code.',{name:m.n}))
+          +(m.role==='owner'?' '+esc(tr('This is the Owner account. Removing it from this phone means nobody can manage the family from this phone until the Owner joins again with an invite code.')):'')
+          +'</p><div class="seg" style="margin:0"><button class="pb danger" data-act="delacct" data-fid="'+esc(fid)+'" data-id="'+esc(m.id)+'">'+esc(tr('Yes, remove from this phone'))+'</button>'
+          +'<button class="pb" data-act="cancelacct">'+esc(tr('Cancel'))+'</button></div></div>';
+        return;
+      }
+      h+='<div class="card"><button class="fl" style="display:flex;align-items:center;gap:11px;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer;padding:0" data-act="signin" data-fid="'+esc(fid)+'" data-id="'+esc(m.id)+'">'
+        +avFor(m,38)+'<span class="fl"><span class="t" style="display:block">'+esc(m.n)+' ('+esc(tr(m.role==='owner'?'Owner':'Member'))+')</span>'
+        +'<span class="m" style="display:block">'+esc(f.family.name)+(m.username?' · '+esc(m.username):' · '+esc(tr('Tap to sign in')))+'</span></span></button>'
+        +'<button class="pb danger" data-act="askdelacct" data-fid="'+esc(fid)+'" data-id="'+esc(m.id)+'" aria-label="'+esc(tr('Delete account from this phone'))+': '+esc(m.n)+'">🗑</button>'
+        +ico('chev',17,'var(--mut)')+'</div>';
+    });
+    var demoList=f.members.filter(function(m){return m.demo});
+    if(demoList.length){
+      h+='<p class="m">'+esc(tr('Demo people are not real accounts — only for trying the app.'))+'</p>'
+        +'<button class="pb" data-act="toggledemo" data-fid="'+esc(fid)+'">'+esc(tr(demoHidden(fid)?'Show demo people':'Hide demo people'))+'</button>';
+      if(!demoHidden(fid)){
+        h+='<div style="height:10px"></div>'+demoList.map(function(m){
+          return '<button class="card" data-act="signin" data-fid="'+esc(fid)+'" data-id="'+esc(m.id)+'">'+avFor(m,38)
+            +'<div class="fl"><div class="t">'+esc(m.n)+' <span class="m">('+esc(tr('demo'))+')</span></div>'
+            +'<div class="m">'+esc(tr('Demo person — tap to try as them'))+' · '+esc(f.family.name)+'</div></div>'
+            +ico('chev',17,'var(--mut)')+'</button>';
+        }).join('');
+      }
+    }
+    if(S.confirmDelFamily!==fid)
+      h+='<div style="margin-top:8px"><button class="pb danger" data-act="askdelfamily" data-fid="'+esc(fid)+'">🗑 '+esc(tr('Delete family from this phone'))+'</button></div>';
+  });
+  var anyRemoved=removedAccts().length&&fams.some(function(f){return f.members.some(function(m){return acctRemoved(f._fid,m.id)})});
+  if(anyRemoved)h+='<div style="margin-top:10px"><button class="pb" data-act="showremoved">'+esc(tr('Show removed accounts'))+'</button></div>';
+  return h;
 }
 function startView(){
   var st=S.step;
@@ -794,38 +1066,35 @@ function startView(){
   if(st==='signin'){
     var m=mem(S.signinId);if(!m){S.step='';return startView()}
     return '<button class="back" data-act="go" data-id="">'+ico('back',17)+' '+esc(tr('Back'))+'</button>'
-      +'<div class="hero">'+av(m.id,76)+'<h1>'+esc(m.n)+'</h1><p class="m">'+esc(m.username||'')+'</p></div>'
+      +'<div class="hero">'+av(m.id,76)+'<h1>'+esc(m.n)+'</h1><p class="m">'+esc(DB.family?DB.family.name:'')+(m.username?' · '+esc(m.username):'')+'</p></div>'
       +'<label class="lab" for="sipw">'+esc(tr('Password'))+'</label><input id="sipw" class="in" type="password" placeholder="'+esc(tr('Your password'))+'" autocomplete="current-password">'
-      +msgBox()+'<div style="height:12px"></div><button class="btnp" data-act="dosignin">Sign in</button>';
+      +msgBox()+'<div style="height:12px"></div><button class="btnp" data-act="dosignin">'+esc(tr('Sign in'))+'</button>';
   }
   if(st==='create'||st==='join'){
     var c=st==='create';
-    if(c&&DB.family)return '<button class="back" data-act="go" data-id="">'+ico('back',20)+' Back</button><h1>A family already exists on this phone</h1><p class="m">“'+esc(DB.family.name)+'” is set up here. Sign in below, or join it with an invitation code from the Owner. To start over, the Owner can erase everything in Settings.</p>'+msgBox();
     return '<button class="back" data-act="go" data-id="">'+ico('back',17)+' '+esc(tr('Back'))+'</button>'
       +'<h1 style="margin:4px 0 0">'+esc(tr(c?'Create a family':'Join a family'))+'</h1>'
       +'<p class="m">'+esc(tr(c?'You will be the Owner (the parent / family manager) and control calendars, tasks and invites for everyone.':'Enter the code the Owner sent you, then set up your simple account.'))+'</p>'
+      +'<p class="m">'+esc(tr('You can create and join as many families as you like.'))+'</p>'
       +(c?field('fn','Family name','e.g. The Garcia Family'):field('jc','Invitation code','XXXX-XXXX'))
       +field('yn','Your name','Your first name')
       +photoField()
       +'<div class="lab">'+esc(tr('Pick your color'))+'</div>'+colorGrid()
       +accountFields()
-      +msgBox()+'<div style="height:12px"></div><button class="btnp" data-act="'+(c?'mkfam':'join')+'">'+(c?'Create family':'Join family')+'</button>';
+      +msgBox()+'<div style="height:12px"></div><button class="btnp" data-act="'+(c?'mkfam':'join')+'">'+esc(tr(c?'Create family':'Join family'))+'</button>';
   }
-  var accts=DB.members.filter(function(m){return !m.demo}).map(function(m){
-    return '<button class="card" data-act="signin" data-id="'+m.id+'">'+av(m.id,38)+'<div class="fl"><div class="t">'+esc(m.n)+(m.role==='owner'?' ('+esc(tr('Owner'))+')':'')+'</div><div class="m">'+esc(m.username||tr('Tap to sign in'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>';
-  }).join('');
-  var demos=DB.members.filter(function(m){return m.demo}).map(function(m){
-    return '<button class="card" data-act="signin" data-id="'+m.id+'">'+av(m.id,38)+'<div class="fl"><div class="t">'+esc(m.n)+'</div><div class="m">Demo person — tap to try as them</div></div>'+ico('chev',17,'var(--mut)')+'</button>';
-  }).join('');
   return '<div class="hero"><div class="logo">'+ico('home',28,'#fff')+'</div><h1 style="margin:0">Family Spaces</h1><p class="m">'+esc(tr('Calendars, tasks, plans and chat for your family.'))+'</p>'+langPicker()+'</div>'
-    +'<button class="card big" data-act="go" data-id="create"><div class="ic" style="background:linear-gradient(145deg,#99F6E4,#2DD4BF);width:44px;height:44px;border-radius:15px">'+ico('med',21)+'</div><div class="fl"><div class="t" style="font-size:17px">'+esc(tr('Create a family'))+'</div><div class="m">'+esc(tr('Start a new group. You become the Owner.'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'
-    +'<button class="card big" data-act="go" data-id="join"><div class="ic" style="background:linear-gradient(145deg,#BAE6FD,#7DD3FC);width:44px;height:44px;border-radius:15px">'+ico('user',21)+'</div><div class="fl"><div class="t" style="font-size:17px">'+esc(tr('Join a family'))+'</div><div class="m">'+esc(tr('Use the code, QR code or invite the Owner sent you.'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'
-    +(accts?'<h2>'+esc(tr('Accounts on this phone'))+'</h2>'+accts:'')
-    +(demos?'<h2>'+esc(tr('Demo people'))+'</h2>'+demos:'')
+    +msgBox()
+    +'<button class="card big" data-act="go" data-id="create"><div class="ic" style="background:linear-gradient(145deg,#17C3A5,#0B7A68);width:44px;height:44px;border-radius:15px">'+ico('med',21)+'</div><div class="fl"><div class="t" style="font-size:17px">'+esc(tr('Create a family'))+'</div><div class="m">'+esc(tr('Start a new group. You become the Owner.'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'
+    +'<button class="card big" data-act="go" data-id="join"><div class="ic" style="background:linear-gradient(145deg,#FF9A86,#FF6B57);width:44px;height:44px;border-radius:15px">'+ico('user',21)+'</div><div class="fl"><div class="t" style="font-size:17px">'+esc(tr('Join a family'))+'</div><div class="m">'+esc(tr('Use the code, QR code or invite the Owner sent you.'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'
+    +familySections()
     +installGuide()
     +'<div class="note"><b>'+'☁ '+esc(tr('Cloud sync is on'))+':</b> '+esc(tr('your family, calendars, tasks and chat sync between all family phones through your free Supabase project, and everything also stays saved on this phone for offline use.'))+' '+syncBadge()+'</div>';
 }
 
+I18N.de["Today & upcoming"]="Heute & demnächst";I18N.ar["Today & upcoming"]="اليوم والقادم";
+I18N.de["Nothing planned today"]="Heute nichts geplant";I18N.ar["Nothing planned today"]="لا شيء مخطط اليوم";
+I18N.de["Enjoy your day"]="Genieß deinen Tag";I18N.ar["Enjoy your day"]="استمتع بيومك";
 /* ---------- home ---------- */
 function taskRow(t,showWho){
   var m=mem(t.who);
@@ -872,21 +1141,62 @@ function myMonth(){
   });
 }
 function membersBlock(){
-  return '<h2>'+esc(tr('Family members'))+'</h2>'+DB.members.map(function(m){
-    return '<div class="card">'+av(m.id,38)+'<div class="fl"><div class="t">'+esc(m.n)+(m.id===S.v?' ('+esc(tr('you'))+')':'')+'</div><div class="m">'+tr(m.role==='owner'?'Owner — manages the family':m.demo?'Demo person (not real)':'Member')+'</div></div>'
-      +(isOwner()&&m.demo?'<button class="pb" data-act="rmdemo" data-id="'+m.id+'">Remove</button>':'')+'</div>';
+  var list=DB.members.filter(function(m){return !(m.demo&&demoHidden())});
+  return '<h2>'+esc(tr('Family members'))+'</h2>'+list.map(function(m){
+    var canDel=(isOwner()&&m.role!=='owner')||(m.id===S.v&&m.role!=='owner');
+    if(S.confirmDelMember===m.id)return '<div class="card col"><div class="t">'+esc(m.n)+'</div><p class="m" style="margin:0">'+esc(tr(m.id===S.v&&!isOwner()?'Leave this family? You will be removed on all phones and your tasks become unassigned.':'Delete {name} from the family? This removes them on all phones. Their tasks become unassigned.',{name:m.n}))+'</p><div class="seg" style="margin:0"><button class="pb danger" data-act="delmember" data-id="'+m.id+'">'+esc(tr(m.id===S.v&&!isOwner()?'Yes, leave family':'Yes, delete member'))+'</button><button class="pb" data-act="cancelmember">'+esc(tr('Cancel'))+'</button></div></div>';
+    return '<div class="card">'+av(m.id,38)+'<div class="fl"><div class="t">'+esc(m.n)+(m.id===S.v?' ('+esc(tr('you'))+')':'')+'</div><div class="m">'+esc(tr(m.role==='owner'?'Owner — manages the family':m.demo?'Demo person (not real)':'Member'))+'</div></div>'
+      +(canDel?'<button class="pb danger" data-act="askdelmember" data-id="'+m.id+'" aria-label="'+esc(tr(m.id===S.v&&!isOwner()?'Leave family':'Delete member'))+': '+esc(m.n)+'">🗑 '+esc(tr(m.id===S.v&&!isOwner()?'Leave family':'Delete member'))+'</button>':'')+'</div>';
   }).join('')
   +(DB.members.some(function(m){return m.demo})?'<div class="note">'+esc(tr('Demo people are fake — they are here so you can try tasks and privacy. The Owner can remove them.'))+'</div>':'');
 }
+function miniCalendar(){
+  var y=now.getFullYear(),mo=now.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
+  var h='<div class="miniCal"><div class="miniHead"><span class="mm">'+esc(now.toLocaleDateString(locale(),{month:'long',year:'numeric'}))+'</span><span class="todayPill">'+esc(tr('Today'))+' '+now.getDate()+'</span></div><div class="miniGrid">'
+    +[0,1,2,3,4,5,6].map(function(i){return '<span class="mh2">'+esc(dayName(i).slice(0,LANG==='ar'?1:2))+'</span>'}).join('');
+  for(var i=0;i<f;i++)h+='<span></span>';
+  for(var d=1;d<=n;d++){var dt=new Date(y,mo,d),ix=Math.round((dt-START)/864e5),cols=[];
+    dutiesOn(dt).forEach(function(x){cols.push(x.member.c)});
+    if(ix>=0&&ix<7){DB.events.forEach(function(e){var c=cal(e.cal);if(c&&canSee(S.v,c)&&e.day===ix)cols.push(c.c)});
+      DB.tasks.forEach(function(t){if(seeT(t)&&t.day===ix&&!t.done&&mem(t.who))cols.push(mem(t.who).c)});}
+    cols=cols.filter(function(c,i){return cols.indexOf(c)===i}).slice(0,3);
+    h+='<button class="miniDay'+(d===now.getDate()?' td':'')+'" data-act="tab" data-id="cal" aria-label="'+d+'">'+d+(cols.length?'<span class="miniDots">'+cols.map(function(c){return '<i style="background:'+vcol(c)+'"></i>'}).join('')+'</span>':'')+'</button>'}
+  return h+'</div></div>';
+}
+function heroRows(){
+  var list=[];
+  DB.calendars.forEach(function(c){if(!canSee(S.v,c)||c.plain)return;
+    items(c).forEach(function(i){if(i.w===S.v&&i.d>=TD)list.push({d:i.d,t:i.t,sub:calName(c)+(timeRange(c)?' · '+timeRange(c):''),cal:c.id,key:(c.shared&&!c.chores&&i.d===TD)?'duty:'+c.id+':'+dnn(wdate(i.d)):null})})});
+  DB.tasks.forEach(function(t){if(t.who===S.v&&seeT(t)&&t.day>=TD)list.push({d:t.day,t:t.title,sub:dayName(t.day)+' '+dnum(t.day)+(timeRange(t)?' · '+timeRange(t):''),task:t.id,done:t.done})});
+  list.sort(function(a,b){return a.d-b.d});
+  list=list.slice(0,3);
+  if(!list.length)return '<div class="glassRows"><div class="glassRow"><span class="gcheck on">✓</span><span class="fl"><span class="gt">'+esc(tr('Nothing planned today'))+'</span><br><span class="gm">'+esc(tr('Enjoy your day'))+'</span></span></div></div>';
+  return '<div class="glassRows">'+list.map(function(x){
+    var done=x.task?x.done:(x.key?!!doneMark(x.key):false);
+    var check=x.task?'<button class="gcheck'+(done?' on':'')+'" data-act="donetask" data-id="'+x.task+'" aria-label="'+esc(tr('Mark done'))+'">'+(done?'✓':'')+'</button>'
+      :x.key?'<button class="gcheck'+(done?' on':'')+'" data-act="markdone" data-k="'+esc(x.key)+'" data-label="'+esc(x.t)+'" aria-label="'+esc(tr('Mark done'))+'">'+(done?'✓':'')+'</button>'
+      :'<span class="gcheck"></span>';
+    var body='<span class="fl"><span class="gt">'+esc(x.t)+'</span><br><span class="gm">'+esc(x.sub)+'</span></span>';
+    return '<div class="glassRow'+(done?' doneRow':'')+'">'+check+(x.cal?'<button class="fl" style="background:none;border:0;color:inherit;font:inherit;text-align:start;cursor:pointer;padding:0" data-act="open" data-id="'+x.cal+'">'+body+'</button>':body)+'</div>';
+  }).join('')+'</div>';
+}
 function homeView(){
-  var h='<h2 style="display:flex;justify-content:space-between;align-items:center">'+esc(tr('Your calendar'))+' <button class="back" data-act="tab" data-id="cal" style="font-size:13px;min-height:36px">'+esc(tr('All calendars'))+' ›</button></h2>'
-    +myMonth()+'<h2>'+esc(tr('Your tasks & duties'))+'</h2>',any=false;
+  var shared=DB.calendars.filter(function(c){return c.shared});
+  var bars=shared.slice(0,4).map(function(c){
+    if(!canSee(S.v,c))return '<div class="whiteBar"><div class="ic" style="background:linear-gradient(145deg,#B9A7E6,#7C6BD9)">'+ico('lock')+'</div><div class="fl"><div class="t">'+esc(calName(c))+'</div><div class="m">'+esc(tr('Not shared with you'))+'</div></div></div>';
+    var sub=c.chores?tr('Weekly chore table'):c.plain?tr('Shared events'):tr('Today')+': '+(wk(c,TD)&&mem(wk(c,TD))?mem(wk(c,TD)).n:tr('nobody'));
+    return '<button class="whiteBar" data-act="open" data-id="'+c.id+'"><div class="ic" style="background:linear-gradient(145deg,'+soft(c.c)+','+vcol(c.c)+')">'+ico(c.ic)+'</div><div class="fl"><div class="t" style="font-size:16px">'+esc(calName(c))+'</div><div class="m">'+esc(sub)+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>';
+  }).join('');
+  var h='<div class="heroCal"><div class="heroTop"><div><div class="ht">'+esc(tr('Today & upcoming'))+'</div><div class="hm">'+esc(now.toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'}))+'</div></div><button class="pb" data-act="tab" data-id="cal" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4)">'+esc(tr('All calendars'))+' ›</button></div>'
+    +'<div class="heroGrid">'+miniCalendar()+heroRows()+'</div></div>'
+    +bars
+    +'<h2>'+esc(tr('Your tasks & duties'))+'</h2>',any=false;
   for(var d=0;d<7;d++){
     var rows=[];
     DB.calendars.forEach(function(c){
       if(!canSee(S.v,c)||c.plain)return;
       items(c).forEach(function(i){
-        if(i.d===d&&i.w===S.v)rows.push('<div style="display:flex;gap:8px;align-items:center">'+(d===TD&&c.shared&&!c.chores&&!c.plain?markBtn('duty:'+c.id+':'+dnn(wdate(d)),calName(c),true):'')+'<button class="tk fl" data-act="open" data-id="'+c.id+'"><span class="dot" style="background:'+soft(c.c)+'"></span><div class="fl"><div class="t">'+esc(i.t)+'</div><div class="m">'+(c.shared?esc(calName(c)):esc(calName(c))+' · '+esc(visLabel(c.vis)))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'+(d===TD&&c.shared&&!c.chores&&!c.plain?markInfo('duty:'+c.id+':'+dnn(wdate(d))):'')+'</div>');
+        if(i.d===d&&i.w===S.v)rows.push('<div style="display:flex;gap:8px;align-items:center">'+(d===TD&&c.shared&&!c.chores&&!c.plain?markBtn('duty:'+c.id+':'+dnn(wdate(d)),calName(c),true):'')+'<button class="tk fl" data-act="open" data-id="'+c.id+'"><span class="dot" style="background:'+soft(c.c)+'"></span><div class="fl"><div class="t">'+esc(i.t)+'</div><div class="m">'+esc(calName(c))+(c.shared?'':' · '+esc(visLabel(c.vis)))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'+(d===TD&&c.shared&&!c.chores&&!c.plain?markInfo('duty:'+c.id+':'+dnn(wdate(d))):'')+'</div>');
       });
     });
     DB.tasks.forEach(function(t){if(t.day===d&&t.who===S.v&&seeT(t))rows.push(taskRow(t,false))});
@@ -900,7 +1210,7 @@ function homeView(){
 function calCard(c){
   if(!canSee(S.v,c))return '<div class="card lock"><div class="ic" style="background:linear-gradient(145deg,#E9D5FF,#C4B5FD)">'+ico('lock')+'</div><div class="fl"><div class="t">'+esc(calName(c))+'</div><div class="m">'+esc(tr('Not shared with you'))+'</div></div></div>';
   var sub=c.shared?(c.chores?tr('Weekly chore table'):c.plain?tr('Shared events'):tr('Today')+': '+(wk(c,TD)&&mem(wk(c,TD))?mem(wk(c,TD)).n:tr('nobody'))):visLabel(c.vis);
-  return '<button class="card" data-act="open" data-id="'+c.id+'"><div class="ic" style="background:'+soft(c.c)+'">'+ico(c.ic)+'</div><div class="fl"><div class="t">'+esc(calName(c))+'</div><div class="m">'+esc(sub)+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>';
+  return '<button class="whiteBar" data-act="open" data-id="'+c.id+'"><div class="ic" style="background:linear-gradient(145deg,'+soft(c.c)+','+vcol(c.c)+')">'+ico(c.ic)+'</div><div class="fl"><div class="t">'+esc(calName(c))+'</div><div class="m">'+esc(sub)+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>';
 }
 function listView(){
   var h='<h2>'+esc(tr('Family calendars'))+'</h2>'+DB.calendars.filter(function(c){return c.shared}).map(calCard).join('')
@@ -1031,9 +1341,9 @@ function tasksView(){
 function chatView(){
   var h='<h2>'+esc(tr('Family chat'))+'</h2>';
   DB.chat.forEach(function(m){
-    var me=m.who===S.v,mm=mem(m.who);if(!mm)return;
+    var me=m.who===S.v,mm=mem(m.who)||{n:m.whoName||tr('Deleted member'),c:m.whoColor||'#C4B5FD'};
     h+='<div style="display:flex;flex-direction:column;align-items:'+(me?'flex-end':'flex-start')+';margin-bottom:10px"><div class="m">'+esc(mm.n)+'</div>'
-      +'<div class="bub" style="background:'+soft(mm.c)+';color:'+ink(soft(mm.c))+'">'+esc(m.text||'')+(m.img?'<img src="'+m.img+'" alt="'+esc(tr('Photo shared by'))+' '+esc(mm.n)+'">':'')+'</div></div>';
+      +'<div class="bub" style="background:'+soft(mm.c)+';color:'+ink(soft(mm.c))+'">'+esc(m.text||'')+(safeImgSrc(m.img)?'<img src="'+esc(m.img)+'" alt="'+esc(tr('Photo shared by'))+' '+esc(mm.n)+'">':'')+'</div></div>';
   });
   if(!DB.chat.length)h+='<p class="m">'+esc(tr('No messages yet. Say hello!'))+'</p>';
   return h+'<p class="m">'+esc(tr('Touch and hold a photo to save it to your iPhone.'))+'</p>'
@@ -1158,9 +1468,25 @@ function settingsView(){
     +'<h2>'+esc(tr('My profile'))+'</h2>'+'<div class="card col"><div style="display:flex;gap:12px;align-items:center">'+av(m.id,50)+'<div class="fl"><div class="t">'+esc(m.n)+'</div><div class="m">'+tr(m.role==='owner'?'Owner':m.demo?'Demo person':'Member')+(m.username?' · '+esc(m.username):'')+'</div></div></div>'
     +'<label class="pb" for="mpf" style="align-self:flex-start">'+ico('img',18)+' '+esc(tr('Change my photo'))+'</label><input id="mpf" type="file" accept="image/*" hidden></div>'
     +'<h2>'+esc(tr('Install as an app'))+'</h2>'+(installed()?'<div class="note">'+esc(tr('Family Spaces is installed and running full-screen. 🎉'))+'</div>':installGuide())
+    +'<h2>'+esc(tr('Your families'))+'</h2><div class="card col">'
+    +familyList().map(function(f){
+        var mine=f.members.filter(function(x){return x.id===f.session})[0];
+        return '<div class="it" style="justify-content:space-between;flex-wrap:wrap"><span class="fl"><span class="t">'+esc(f.family.name)+'</span>'
+          +(f._fid===DB._fid?' <span class="m">('+esc(tr('Current family'))+')</span>':'')
+          +(mine?'<br><span class="m">'+esc(mine.n)+' ('+esc(tr(mine.role==='owner'?'Owner':'Member'))+')</span>':'')
+          +'</span>'+(f._fid===DB._fid?'':'<button class="pb" data-act="switchfamily" data-fid="'+esc(f._fid)+'">'+esc(tr('Switch family'))+'</button>')+'</div>';
+      }).join('')
+    +'<div class="lab">'+esc(tr('Create or join another family'))+'</div><div class="seg" style="margin:0">'
+    +'<button class="pb" data-act="go" data-id="create">'+esc(tr('Create a family'))+'</button>'
+    +'<button class="pb" data-act="go" data-id="join">'+esc(tr('Join a family'))+'</button></div></div>'
     +'<h2>'+esc(tr('Family'))+'</h2>'+'<div class="card col"><div class="t">'+esc(DB.family?DB.family.name:'—')+'</div>'
     +(isOwner()?'<p class="m" style="margin:0">'+esc(tr('Invite someone new with a fresh one-time code:'))+'</p><button class="btnp" data-act="invite">'+esc(tr('Invite a family member'))+'</button>':'<p class="m" style="margin:0">'+esc(tr('Only the Owner can invite new members.'))+'</p>')
     +'</div>'
+    +'<h2>'+esc(tr('Manage members'))+'</h2>'+membersBlock()
+    +'<h2>'+esc(tr('Demo people'))+'</h2><div class="card col"><p class="m" style="margin:0">'+esc(tr('Demo people are not real accounts — only for trying the app.'))+'</p><div class="seg" style="margin:0"><button class="pb" data-act="toggledemo">'+esc(tr(demoHidden()?'Show demo people':'Hide demo people'))+'</button>'
+    +(isOwner()&&DB.members.some(function(m){return m.demo})?(S.confirmRmDemo?'<span class="m">'+esc(tr('Remove all demo people from the family? You can restore them later in Settings.'))+'</span><button class="pb danger" data-act="rmalldemo">'+esc(tr('Yes, remove demo people'))+'</button><button class="pb" data-act="cancelrmdemo">'+esc(tr('Cancel'))+'</button>':'<button class="pb danger" data-act="askrmdemo">'+esc(tr('Remove all demo people'))+'</button>'):'')
+    +(isOwner()&&!DB.members.some(function(m){return m.demo})?'<button class="pb" data-act="restoredemo">'+esc(tr('Restore demo people'))+'</button>':'')
+    +'</div></div>'
     +'<h2>'+esc(tr('Notifications'))+'</h2><div class="card col"><p class="m" style="margin:0">'+esc(tr('Alerts for new tasks assigned to you and your Kitchen/Laundry duty days always appear inside the app (bell at the top). Device notifications also appear where your phone/browser supports them; on iPhone, add the app to your Home Screen first. There is no push server, so alerts arrive when the app is open or syncs.'))+'</p>'
     +(window.Notification?(Notification.permission==='granted'?'<div class="note" style="margin:0">'+esc(tr('Device notifications are on for this browser/app.'))+'</div>':Notification.permission==='denied'?'<div class="note" style="margin:0">'+esc(tr('Device notifications are blocked in your browser settings. In-app alerts still work.'))+'</div>':'<button class="btnp" data-act="notifenable">'+esc(tr('Enable device notifications'))+'</button>')
       :'<div class="note" style="margin:0">'+esc(tr('This device/browser does not support device notifications here. In-app alerts still work.'))+'</div>')
@@ -1169,8 +1495,8 @@ function settingsView(){
     +'<h2>'+esc(tr('Data on this phone'))+'</h2>'+'<div class="card col">'
     +'<button class="pb" data-act="resetsample">'+esc(tr('Reset sample data (calendars & events)'))+'</button>'
     +(S.confirmReset
-      ?'<p class="m" style="margin:0">'+esc(tr('Erase the family, all accounts, tasks and chat from this phone?'))+'</p><div class="seg" style="margin:0"><button class="pb danger" data-act="eraseall">'+esc(tr('Yes, erase everything'))+'</button><button class="pb" data-act="cancelerase">'+esc(tr('Cancel'))+'</button></div>'
-      :'<button class="pb danger" data-act="askerase">'+esc(tr('Erase everything & start over'))+'</button>')
+      ?'<p class="m" style="margin:0">'+esc(tr('Erase this family from this phone? Other families stay.'))+'</p><div class="seg" style="margin:0"><button class="pb danger" data-act="eraseall">'+esc(tr('Yes, erase this family'))+'</button><button class="pb" data-act="cancelerase">'+esc(tr('Cancel'))+'</button></div>'
+      :'<button class="pb danger" data-act="askerase">'+esc(tr('Erase this family & start over'))+'</button>')
     +'</div>'
     +'<button class="btnp" data-act="out">'+esc(tr('Sign out (switch person)'))+'</button>';
   return h;
@@ -1188,6 +1514,7 @@ function render(){applyLang();
   me.innerHTML=av(S.v,48)+'<div class="fl"><div class="t">'+esc(m.n)+(m.role==='owner'?' ('+esc(tr('Owner'))+')':'')+'</div><div class="m">'+esc(DB.family?DB.family.name:'Family Spaces')+' · '+syncBadge()+'</div></div>'
     +'<div style="display:flex;gap:6px"><button class="pb nbell" data-act="notif" aria-label="'+esc(tr('Notifications'))+(unread?', '+unread+' '+esc(tr('unread')):'')+'">'+ico('bell',18)+(unread?'<span class="nbadge">'+unread+'</span>':'')+'</button>'+(isOwner()?'<button class="pb" data-act="invite">'+esc(tr('Invite'))+'</button>':'')
     +'<button class="pb" data-act="tab" data-id="set" aria-label="'+esc(tr('Settings'))+'">'+ico('gear',18)+'</button>'
+    +'<button class="pb" data-act="families">'+esc(tr('Families'))+'</button>'
     +'<button class="pb" data-act="out">'+esc(tr('Switch'))+'</button></div>';
   if(S.open&&(!cal(S.open)||!canSee(S.v,cal(S.open))))S.open=null;
   app.innerHTML=(S.notifBanner?'<div class="nbanner" role="alert"><span>🔔 '+esc(S.notifBanner)+'</span><button class="pb" data-act="notifdismiss" aria-label="'+esc(tr('Dismiss notification'))+'">✕</button></div>':'')
@@ -1208,9 +1535,9 @@ function render(){applyLang();
 
 /* ---------- actions ---------- */
 function enterApp(id){S.v=id;DB.session=id;S.screen='app';S.step='';S.tab='ov';S.open=null;S.cc=null;S.plan=null;S.msg='';S.sel=null;S.photo=null;ensureColors();checkAlerts();render();window.scrollTo(0,0)}
-function accountProblem(un,pw){
+function accountProblem(un,pw,skipDup){
   if(!un)return tr('Enter an email or username.');
-  if(DB.members.some(function(m){return m.username&&m.username.toLowerCase()===un.toLowerCase()}))return tr('That email/username is already used on this phone. Pick another, or sign in with it.');
+  if(!skipDup&&DB.members.some(function(m){return m.username&&m.username.toLowerCase()===un.toLowerCase()}))return tr('That email/username is already used on this phone. Pick another, or sign in with it.');
   if(!pw||pw.length<4)return tr('Choose a password of at least 4 characters.');
   return '';
 }
@@ -1225,28 +1552,38 @@ document.addEventListener('click',function(e){
   if(a==='tab'){S.tab=d.id;S.open=null;S.cc=null;if(d.id!=='pl')S.plan=null;S.msg='';render();window.scrollTo(0,0);return}
   if(a==='open'){S.open=d.id;S.tab='cal';S.sw=null;render();window.scrollTo(0,0);return}
   if(a==='back'){S.open=null;S.sw=null;render();window.scrollTo(0,0);return}
-  if(a==='go'){S.step=d.id;S.msg='';S.sel=null;S.photo=null;render();window.scrollTo(0,0);return}
-  if(a==='pick'){if(takenC(d.c))S.msg=tr('That color is already taken. Please choose another one.');else{S.sel=d.c;S.msg=''}render();return}
+  if(a==='go'){S.screen='start';S.v=null;S.step=d.id;S.msg='';S.sel=null;S.photo=null;S.confirmDelFamily=null;S.confirmDelAcct=null;render();window.scrollTo(0,0);return}
+  if(a==='families'){save();S.screen='start';S.step='';S.v=null;S.open=null;S.msg='';render();window.scrollTo(0,0);return}
+  if(a==='switchfamily'){if(switchFamily(d.fid)){var sm=mem(DB.session);if(sm&&!sm.demo)enterApp(sm.id);else{S.screen='start';S.step='';S.v=null;S.msg='';render();window.scrollTo(0,0)}}return}
+  if(a==='askdelfamily'){S.confirmDelFamily=d.fid;S.confirmDelAcct=null;render();return}
+  if(a==='cancelfamily'){S.confirmDelFamily=null;render();return}
+  if(a==='delfamily'){if(removeFamilyFromPhone(d.fid)){S.confirmDelFamily=null;S.screen='start';S.step='';S.v=null;S.msg=tr('Family removed from this phone.')}render();window.scrollTo(0,0);return}
+  if(a==='pick'){S.sel=d.c;S.msg='';render();return}
   if(a==='mkfam'){
-    var f=(S.fn||'').trim(),n=(S.yn||'').trim(),un=(S.un||'').trim(),prob=accountProblem(un,pw);
+    var f=(S.fn||'').trim(),n=(S.yn||'').trim(),un=(S.un||'').trim(),prob=accountProblem(un,pw,true);
     if(!f||!n||!S.sel)S.msg=tr('Please enter the family name, your name and pick a color.');
     else if(prob)S.msg=prob;
     else{
       var id=uid('u');
+      if(DB&&DB.family)registerDB(DB,false);
+      DB=blankDB();DB._fid=uid('fam');SYNC.lastTs=0;SYNC.pending=null;
       DB.family={name:f,created:Date.now()};
       DB.members.push({id:id,n:n,c:S.sel,role:'owner',demo:0,username:un,pw:hashPw(pw),photo:S.photo||null});
       addPersonalCals(id);seedSharedAndEvents();
-      S.v=id;DB.session=id;S.inv=newInvite();DB.family.code=S.inv;S.screen='start';S.step='invite';pushSync();S.msg='';S.sel=null;S.photo=null;S.fn='';S.yn='';S.un='';
+      S.v=id;DB.session=id;S.inv=newInvite();DB.family.code=S.inv;registerDB(DB,true);persistRegistry();S.screen='start';S.step='invite';pushSync();S.msg='';S.sel=null;S.photo=null;S.fn='';S.yn='';S.un='';
     }
     render();window.scrollTo(0,0);return;
   }
   if(a==='join'){
-    var code=(S.jc||'').toUpperCase().replace(/[^A-Z0-9]/g,''),n2=(S.yn||'').trim(),un2=(S.un||'').trim(),prob2=accountProblem(un2,pw);
-    var iv=DB.invites.filter(function(x){return !x.used&&x.code.replace('-','')===code})[0];
+    var code=(S.jc||'').toUpperCase().replace(/[^A-Z0-9]/g,''),n2=(S.yn||'').trim(),un2=(S.un||'').trim(),prob2=accountProblem(un2,pw,true);
+    var hostFam=familyList().filter(function(f){return (f.invites||[]).some(function(x){return !x.used&&x.code.replace('-','')===code})})[0];
+    var iv=hostFam?hostFam.invites.filter(function(x){return !x.used&&x.code.replace('-','')===code})[0]:null;
+    if(hostFam&&hostFam.members.some(function(m){return m.username&&m.username.toLowerCase()===un2.toLowerCase()}))
+      prob2=tr('That email/username is already used in this family. Pick another, or sign in with it.');
     if(!n2||!S.sel)S.msg=tr('Please enter your name and pick a color.');
     else if(!code)S.msg=tr('Enter the invitation code the Owner sent you.');
     else if(!un2||!pw||pw.length<4)S.msg=tr('Enter an email or username and a password of at least 4 characters.');
-    else if(DB.family&&iv&&prob2)S.msg=prob2;
+    else if(iv&&prob2)S.msg=prob2;
     else if(!iv){
       /* not a code from this phone: load the family from the cloud */
       var fmt=code.length===8?code.slice(0,4)+'-'+code.slice(4):code;
@@ -1254,9 +1591,11 @@ document.addEventListener('click',function(e){
       return;
     }
     else{
+      switchFamily(hostFam._fid);
       if(iv)iv.used=true;
-      var id2=uid('u');
-      DB.members.push({id:id2,n:n2,c:S.sel,role:'member',demo:0,username:un2,pw:hashPw(pw),photo:S.photo||null});
+      var id2=uid('u'),col2=S.sel;
+      if(DB.members.some(function(m){return m.c===col2}))col2=PAL.filter(function(c){return !DB.members.some(function(m){return m.c===c})})[0]||col2;
+      DB.members.push({id:id2,n:n2,c:col2,role:'member',demo:0,username:un2,pw:hashPw(pw),photo:S.photo||null});
       addPersonalCals(id2);joinSharedCals(id2);
       S.jc='';S.yn='';S.un='';
       enterApp(id2);return;
@@ -1274,8 +1613,10 @@ document.addEventListener('click',function(e){
   if(a==='done'){addDemoKids();enterApp(S.v);return}
   if(a==='out'){DB.session=null;S.v=null;S.screen='start';S.step='';S.open=null;S.msg='';S.confirmReset=false;render();window.scrollTo(0,0);return}
   if(a==='signin'){
+    if(d.fid&&!switchFamily(d.fid))return;
     var m=mem(d.id);
-    if(m&&m.pw){S.signinId=d.id;S.step='signin';S.msg='';render();window.scrollTo(0,0)}
+    if(m&&DB.session===m.id)enterApp(m.id);
+    else if(m&&m.pw){S.signinId=d.id;S.signinFid=d.fid||DB._fid;S.step='signin';S.msg='';render();window.scrollTo(0,0)}
     else if(m)enterApp(m.id);
     return;
   }
@@ -1301,11 +1642,38 @@ document.addEventListener('click',function(e){
     if(pn){var id4=uid('u');DB.members.push({id:id4,n:pn,c:PAL.filter(function(c){return !takenC(c)})[0]||'#5EEAD4',role:'member',demo:0,username:'',pw:'',photo:null});addPersonalCals(id4);joinSharedCals(id4);S.np='';S.tw=id4;S.msg=pn+' '+tr('added. They can set up their own account with an invite code.')}
     render();return;
   }
-  if(a==='rmdemo'){
-    DB.members=DB.members.filter(function(m){return m.id!==d.id});
-    DB.calendars=DB.calendars.filter(function(c){return c.owner!==d.id});
-    DB.calendars.forEach(function(c){if(c.shared){c.members=c.members.filter(function(x){return x!==d.id});c.order=(c.order||[]).filter(function(x){return x!==d.id});for(var k in c.ov)if(c.ov[k]===d.id)delete c.ov[k]}});
-    DB.tasks=DB.tasks.filter(function(x){return x.who!==d.id});
+  if(a==='askdelacct'){S.confirmDelAcct=(d.fid||DB._fid)+':'+d.id;S.confirmDelFamily=null;render();return}
+  if(a==='cancelacct'){S.confirmDelAcct=null;render();return}
+  if(a==='delacct'){
+    var fid2=d.fid||DB._fid,ra=removedAccts(),key2=fid2+':'+d.id;
+    if(ra.indexOf(key2)<0)ra.push(key2);setRemovedAccts(ra);
+    var fam2=REG.families[fid2];if(fam2&&fam2.session===d.id)fam2.session=null;
+    persistRegistry();
+    S.confirmDelAcct=null;S.msg=tr('Account removed from this phone.');render();return;
+  }
+  if(a==='showremoved'){setRemovedAccts([]);S.msg='';render();return}
+  if(a==='toggledemo'){var dfid=d.fid||DB._fid;setDemoHidden(!demoHidden(dfid),dfid);render();return}
+  if(a==='askdelmember'){S.confirmDelMember=d.id;render();return}
+  if(a==='cancelmember'){S.confirmDelMember=null;render();return}
+  if(a==='delmember'||a==='rmdemo'){
+    var target=mem(d.id),selfLeave=target&&target.id===S.v&&!isOwner();
+    if(target&&target.role==='owner'){S.msg=tr('The Owner cannot be deleted.');S.confirmDelMember=null;render();return}
+    if(!(isOwner()||selfLeave)){render();return}
+    if(deleteMember(d.id)){
+      S.confirmDelMember=null;
+      if(selfLeave){S.v=null;S.screen='start';S.step='';S.open=null;S.msg=''}
+      else S.msg=tr('Member deleted.');
+    }
+    render();window.scrollTo(0,0);return;
+  }
+  if(a==='askrmdemo'){S.confirmRmDemo=true;render();return}
+  if(a==='cancelrmdemo'){S.confirmRmDemo=false;render();return}
+  if(a==='rmalldemo'){
+    if(isOwner()){DB.members.filter(function(m){return m.demo}).map(function(m){return m.id}).forEach(deleteMember);DB.demoRemoved=true;S.msg=tr('Demo people removed.')}
+    S.confirmRmDemo=false;render();return;
+  }
+  if(a==='restoredemo'){
+    if(isOwner()){DB.demoRemoved=false;addDemoKids(true);setDemoHidden(false);S.msg=tr('Demo people restored.')}
     render();return;
   }
   if(a==='newcal'){
@@ -1422,7 +1790,10 @@ document.addEventListener('click',function(e){
   if(a==='askerase'){S.confirmReset=true;render();return}
   if(a==='cancelerase'){S.confirmReset=false;render();return}
   if(a==='eraseall'){
-    DB=blankDB();SYNC.lastTs=0;SYNC.pending=null;setSyncStatus('local');S={screen:'start',step:'',tab:'ov',v:null,open:null,msg:tr('Everything was erased from this phone. You can create a family again.'),shiftColor:null,shiftEdit:null,spname:'',sel:null,photo:null,inv:null,cc:null,plan:null,tv:'public',sw:null,signinId:null,confirmReset:false,shiftColor:null,shiftEdit:null};
+    var eraseFid=DB._fid;
+    removeFamilyFromPhone(eraseFid);
+    setDemoHidden(false,eraseFid);SYNC.pending=null;setSyncStatus('local');
+    S={screen:'start',step:'',tab:'ov',v:null,open:null,msg:tr('This family was erased from this phone. Your other families are still here.'),shiftColor:null,shiftEdit:null,spname:'',sel:null,photo:null,inv:null,cc:null,plan:null,tv:'public',sw:null,signinId:null,signinFid:null,confirmReset:false,confirmDelFamily:null,confirmDelAcct:null};
     render();window.scrollTo(0,0);return;
   }
 });
@@ -1449,7 +1820,7 @@ document.addEventListener('keydown',function(e){
   if(id==='sipw'){e.preventDefault();var b2=document.querySelector('[data-act="dosignin"]');if(b2)b2.click()}
 });
 ensureColors();checkAlerts();applyLang();render();
-(function(){var sp=document.getElementById('splash');if(!sp)return;var returning=false;try{var raw=localStorage.getItem(KEY);returning=!!(raw&&JSON.parse(raw).session)}catch(e){}var ms=returning?950:1900;var timer=setTimeout(hideSplash,ms);sp.addEventListener('click',function(){clearTimeout(timer);hideSplash()});sp.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){clearTimeout(timer);hideSplash()}})})();
+(function(){var sp=document.getElementById('splash');if(!sp)return;var returning=false;try{var raw=localStorage.getItem(REGKEY),rr=raw?JSON.parse(raw):null;returning=!!(rr&&rr.families&&Object.keys(rr.families).some(function(k){return rr.families[k].session}));if(!returning){var raw2=localStorage.getItem(KEY);returning=!!(raw2&&JSON.parse(raw2).session)}}catch(e){}var ms=returning?950:1900;var timer=setTimeout(hideSplash,ms);sp.addEventListener('click',function(){clearTimeout(timer);hideSplash()});sp.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){clearTimeout(timer);hideSplash()}})})();
 setInterval(function(){checkAlerts();if(S.notifBanner)render()},60000);
 
 </script>
