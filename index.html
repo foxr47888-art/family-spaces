@@ -748,6 +748,18 @@ I18N.de["Yes, delete family group"]="Ja, Familiengruppe löschen";I18N.ar["Yes, 
 I18N.de["Family group deleted."]="Familiengruppe gelöscht.";I18N.ar["Family group deleted."]="حُذفت مجموعة العائلة.";
 I18N.de["This family group was deleted by the Owner."]="Diese Familiengruppe wurde vom Inhaber gelöscht.";I18N.ar["This family group was deleted by the Owner."]="حذف المالك مجموعة العائلة هذه.";
 
+I18N.de["Delete calendar"]="Kalender löschen";I18N.ar["Delete calendar"]="حذف التقويم";
+I18N.de["Delete the calendar {name}? Its marked days, assignments and events are removed for everyone. Other calendars stay."]="Den Kalender {name} löschen? Seine markierten Tage, Zuweisungen und Termine werden für alle entfernt. Andere Kalender bleiben.";
+I18N.ar["Delete the calendar {name}? Its marked days, assignments and events are removed for everyone. Other calendars stay."]="حذف تقويم {name}؟ ستُزال أيامه المعلّمة وإسناداته ومواعيده عن الجميع. وتبقى التقاويم الأخرى.";
+I18N.de["Yes, delete calendar"]="Ja, Kalender löschen";I18N.ar["Yes, delete calendar"]="نعم، احذف التقويم";
+I18N.de["Calendar deleted."]="Kalender gelöscht.";I18N.ar["Calendar deleted."]="حُذف التقويم.";
+I18N.de["Delete plan"]="Plan löschen";I18N.ar["Delete plan"]="حذف الخطة";
+I18N.de["Delete the plan {name}? Its table and assignments are removed for everyone. Other plans stay."]="Den Plan {name} löschen? Seine Tabelle und Zuweisungen werden für alle entfernt. Andere Pläne bleiben.";
+I18N.ar["Delete the plan {name}? Its table and assignments are removed for everyone. Other plans stay."]="حذف خطة {name}؟ ستُزال جدولها وإسناداتها عن الجميع. وتبقى الخطط الأخرى.";
+I18N.de["Yes, delete plan"]="Ja, Plan löschen";I18N.ar["Yes, delete plan"]="نعم، احذف الخطة";
+I18N.de["Plan deleted."]="Plan gelöscht.";I18N.ar["Plan deleted."]="حُذفت الخطة.";
+I18N.de["Your marked days only — other people's appointments in this calendar are private."]="Nur deine markierten Tage – Termine anderer Personen in diesem Kalender sind privat.";
+I18N.ar["Your marked days only — other people's appointments in this calendar are private."]="أيامك المعلّمة فقط — مواعيد غيرك في هذا التقويم خاصة.";
 function tr(s,vars){var x=(LANG!=='en'&&I18N[LANG]&&I18N[LANG][s])||s;if(vars)Object.keys(vars).forEach(function(k){x=x.split('{'+k+'}').join(vars[k])});return x}
 function locale(){return LANG==='ar'?'ar':LANG==='de'?'de-DE':'en-GB'}
 var DAYNAMES={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],de:['So','Mo','Di','Mi','Do','Fr','Sa'],ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']};
@@ -1018,6 +1030,13 @@ function manualEntry(c,dt){if(!c||!c.manual)return null;var e=c.manual[dnn(dt)];
 /* Assigned demo people must show to the Owner who picked them (e.g. in a
    rotation calendar) even while demo people are hidden from lists and
    from everyone else; otherwise their rotation days render blank. */
+/* Private appointments: specific-days (manual) and personal calendars
+   are private — a non-owner member sees ONLY their own entries there;
+   other people's entries are hidden everywhere. Owner sees all.
+   Shared rotation calendars (kitchen etc.) and plain shared event
+   calendars stay visible to participants as before. */
+function isPrivateCal(c){return !!c&&!c.chores&&!c.plain&&(calMode(c)==='manual'||!c.shared)}
+function entryVisible(c,who){return isOwner()||!isPrivateCal(c)||who===S.v}
 function displayMember(m){return !!m&&(!m.demo||isOwner()||m.id===S.v)}
 function setDemoHidden(v,fid){try{localStorage.setItem(demoKey(fid),v?'1':'0')}catch(e){}}
 /* remove a member from the family everywhere (synced via DB); owner protected */
@@ -1126,9 +1145,9 @@ function choreWeek(c,off){var n=c.order.length;if(!n)return [];var wi=Math.round
 function shuffleWeek(c){var p=DB.members.filter(function(m){return c.members.indexOf(m.id)>-1}).map(function(m){return m.id});for(var i=p.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=p[i];p[i]=p[j];p[j]=x}c.order=p;c.a0=dnn(now);c.i0=0;c.w0=dnn(START);c.ov={};c.auto=true}
 function items(c){var r=[];
   if(c.chores)choreWeek(c,0).forEach(function(q){if(mem(q.w))r.push({d:c.day,w:q.w,t:knownName(q.ch)+' · '+c.time})});
-  else if(calMode(c)==='manual'){for(var d=0;d<7;d++){var e=manualEntry(c,wdate(d));if(e&&e.who&&mem(e.who))r.push({d:d,w:e.who,t:calName(c)+(e.note?' · '+e.note:'')+(timeRange(e)?' · '+timeRange(e):'')})}}
+  else if(calMode(c)==='manual'){for(var d=0;d<7;d++){var e=manualEntry(c,wdate(d));if(e&&e.who&&mem(e.who)&&entryVisible(c,e.who))r.push({d:d,w:e.who,t:calName(c)+(e.note?' · '+e.note:'')+(timeRange(e)?' · '+timeRange(e):'')})}}
   else if(c.shared)for(var d=0;d<7;d++){var w=wk(c,d);if(w&&mem(w))r.push({d:d,w:w,t:calName(c)+' '+tr('duty')})}
-  DB.events.forEach(function(e){if(e.cal===c.id)r.push({d:e.day,t:eventTitle(e)+(timeRange(e)?' · '+timeRange(e):''),w:c.owner})});
+  DB.events.forEach(function(e){if(e.cal===c.id&&entryVisible(c,c.owner))r.push({d:e.day,t:eventTitle(e)+(timeRange(e)?' · '+timeRange(e):''),w:c.owner})});
   return r}
 
 /* ---------- seeding (sample data, first creation only, resettable) ---------- */
@@ -1289,7 +1308,7 @@ function dutiesOn(dt,onlyCal){
     if(onlyCal&&c.id!==onlyCal.id)return;
     if(c.chores||c.plain||!canSee(S.v,c))return;
     if(!c.shared&&calMode(c)!=='manual')return;
-    var w=asg(c,dt);if(w&&mem(w)&&displayMember(mem(w))){var e=manualEntry(c,dt);out.push({cal:c,member:mem(w),time:e&&timeRange(e)?timeRange(e):timeRange(c),note:e?e.note||'':''})}
+    var w=asg(c,dt);if(w&&mem(w)&&displayMember(mem(w))&&entryVisible(c,w)){var e=manualEntry(c,dt);out.push({cal:c,member:mem(w),time:e&&timeRange(e)?timeRange(e):timeRange(c),note:e?e.note||'':''})}
   });
   return out;
 }
@@ -1351,7 +1370,7 @@ function miniCalendar(){
   for(var i=0;i<f;i++)h+='<span></span>';
   for(var d=1;d<=n;d++){var dt=new Date(y,mo,d),ix=Math.round((dt-START)/864e5),cols=[];
     dutiesOn(dt).forEach(function(x){cols.push(x.member.c)});
-    if(ix>=0&&ix<7){DB.events.forEach(function(e){var c=cal(e.cal);if(c&&canSee(S.v,c)&&e.day===ix)cols.push(c.c)});
+    if(ix>=0&&ix<7){DB.events.forEach(function(e){var c=cal(e.cal);if(c&&canSee(S.v,c)&&entryVisible(c,c.owner)&&e.day===ix)cols.push(c.c)});
       DB.tasks.forEach(function(t){if(seeT(t)&&t.day===ix&&!t.done&&mem(t.who))cols.push(mem(t.who).c)});}
     cols=cols.filter(function(c,i){return cols.indexOf(c)===i}).slice(0,3);
     h+='<button class="miniDay'+(d===now.getDate()?' td':'')+'" data-act="tab" data-id="cal" aria-label="'+d+'">'+d+(cols.length?'<span class="miniDots">'+cols.map(function(c){return '<i style="background:'+vcol(c)+'"></i>'}).join('')+'</span>':'')+'</button>'}
@@ -1415,6 +1434,7 @@ function upcomingItems(limit){
     DB.events.forEach(function(e){
       if(e.cal!==c.id)return;
       if(!own&&c.owner!==S.v&&!(c.members||[]).includes(S.v))return;
+      if(!own&&isPrivateCal(c)&&c.owner!==S.v)return;
       var off=(e.day-TD+7)%7,dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
       out.push({off:off,dt:dt,title:eventTitle(e),who:c.owner||S.v,cal:c.id,time:timeRange(e)});
     });
@@ -1479,7 +1499,7 @@ function homeView(){
 /* ---------- calendars ---------- */
 function calCard(c){
   if(!canSee(S.v,c))return '<div class="card lock"><div class="ic" style="background:linear-gradient(145deg,#E9D5FF,#C4B5FD)">'+ico('lock')+'</div><div class="fl"><div class="t">'+esc(calName(c))+'</div><div class="m">'+esc(tr('Not shared with you'))+'</div></div></div>';
-  var sub=c.chores?tr('Weekly chore table'):c.plain?tr('Shared events'):calMode(c)==='manual'?(asg(c,now)&&mem(asg(c,now))?tr('Today')+': '+mem(asg(c,now)).n:tr('Marked days only — tap a day to mark it.')):tr('Today')+': '+(wk(c,TD)&&mem(wk(c,TD))?mem(wk(c,TD)).n:tr('nobody'));
+  var sub=c.chores?tr('Weekly chore table'):c.plain?tr('Shared events'):calMode(c)==='manual'?(asg(c,now)&&mem(asg(c,now))&&entryVisible(c,asg(c,now))?tr('Today')+': '+mem(asg(c,now)).n:isOwner()?tr('Marked days only — tap a day to mark it.'):tr('Your marked days only — other people\'s appointments in this calendar are private.')):tr('Today')+': '+(wk(c,TD)&&mem(wk(c,TD))?mem(wk(c,TD)).n:tr('nobody'));
   return '<button class="whiteBar" data-act="open" data-id="'+c.id+'"><div class="ic" style="background:linear-gradient(145deg,'+soft(c.c)+','+vcol(c.c)+')">'+ico(c.ic)+'</div><div class="fl"><div class="t">'+esc(calName(c))+'</div><div class="m">'+esc(sub)+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>';
 }
 function listView(){
@@ -1534,6 +1554,14 @@ function addForm(){
     +'<label class="m">'+esc(tr('End'))+' <input id="eend" type="time" class="in" aria-label="'+esc(tr('Event end time (optional)'))+'" value="'+esc(S.eend||'')+'"></label>'
     +'<span class="m">'+esc(tr('Times optional — empty = all day.'))+'</span><button class="pb" data-act="addev">'+esc(tr('Add'))+'</button></div>';
 }
+function delCalHTML(c){
+  if(S.confirmDelCal===c.id)return '<div class="card col"><div class="t">🗑 '+esc(calName(c))+'</div><p class="m" style="margin:0">'+esc(tr('Delete the calendar {name}? Its marked days, assignments and events are removed for everyone. Other calendars stay.',{name:calName(c)}))+'</p><div class="seg" style="margin:0"><button class="pb danger" data-act="delcal" data-id="'+c.id+'">'+esc(tr('Yes, delete calendar'))+'</button><button class="pb" data-act="canceldelcal">'+esc(tr('Cancel'))+'</button></div></div>';
+  return '<div class="seg"><button class="pb danger" data-act="askdelcal" data-id="'+c.id+'" aria-label="'+esc(tr('Delete calendar'))+': '+esc(calName(c))+'">🗑 '+esc(tr('Delete calendar'))+'</button></div>';
+}
+function delPlanHTML(p){
+  if(S.confirmDelPlan===p.id)return '<div class="card col"><div class="t">🗑 '+esc(planTitle(p))+'</div><p class="m" style="margin:0">'+esc(tr('Delete the plan {name}? Its table and assignments are removed for everyone. Other plans stay.',{name:planTitle(p)}))+'</p><div class="seg" style="margin:0"><button class="pb danger" data-act="delplan" data-id="'+p.id+'">'+esc(tr('Yes, delete plan'))+'</button><button class="pb" data-act="canceldelplan">'+esc(tr('Cancel'))+'</button></div></div>';
+  return '<div class="seg"><button class="pb danger" data-act="askdelplan" data-id="'+p.id+'" aria-label="'+esc(tr('Delete plan'))+': '+esc(planTitle(p))+'">🗑 '+esc(tr('Delete plan'))+'</button></div>';
+}
 function detailView(){
   var c=cal(S.open);if(!c)return listView();
   if(c.chores)return choresView(c);
@@ -1543,11 +1571,13 @@ function detailView(){
       +Object.keys(VL).map(function(k){return '<button class="pb" data-act="vis" data-v="'+k+'" aria-pressed="'+(c.vis===k)+'">'+visLabel(k)+'</button>'}).join('')+'</div>'+addForm();
   }
   if(isOwner()&&!c.plain)h+=modeSeg(c)+ownerPanel(c);
+  if(!isOwner()&&isPrivateCal(c))h+='<div class="note">🔒 '+esc(tr('Your marked days only — other people\'s appointments in this calendar are private.'))+'</div>';
+  if(isOwner())h+=delCalHTML(c);
   if(c.shared&&c.plain&&isOwner())h+=addForm();
   if(!isOwner())h+='<div class="note">'+esc(tr('Only the Owner can change assignments.'))+'</div>';
   h+=monthGridHTML(function(dt){
     var ix=Math.round((dt-START)/864e5),dots='';
-    if(ix>=0&&ix<7)DB.events.forEach(function(e){if(e.cal===c.id&&e.day===ix)dots+='<i style="background:'+soft(c.c)+'"></i>'});
+    if(ix>=0&&ix<7)DB.events.forEach(function(e){if(e.cal===c.id&&e.day===ix&&entryVisible(c,c.owner))dots+='<i style="background:'+soft(c.c)+'"></i>'});
     var cell=(!c.chores&&!c.plain&&(c.shared||calMode(c)==='manual'))?dutyCell(dt,c,dots):{inner:dots};
     if(isOwner()&&!c.chores&&!c.plain){cell.act='pickday';cell.k=dnn(dt)}
     return cell;
@@ -1558,8 +1588,8 @@ function detailView(){
   for(var d=0;d<7;d++){
     var inner='';
     if(!c.chores&&!c.plain&&(c.shared||calMode(c)==='manual')){
-      var w=wk(c,d);
-      inner=(w&&mem(w)?'<span class="chip">'+av(w,28)+esc(mem(w).n)+(timeRange(c)?' · 🕐 '+esc(timeRange(c)):'')+'</span> '+markBtn('duty:'+c.id+':'+dnn(wdate(d)),calName(c),w===S.v||isOwner())+' '+markInfo('duty:'+c.id+':'+dnn(wdate(d))):'<span class="m">'+esc(tr('Nobody'))+'</span>')
+      var w=wk(c,d);if(w&&!entryVisible(c,w))w=null;
+      inner=(w&&mem(w)?'<span class="chip">'+av(w,28)+esc(mem(w).n)+(timeRange(c)?' · 🕐 '+esc(timeRange(c)):'')+'</span> '+markBtn('duty:'+c.id+':'+dnn(wdate(d)),calName(c),w===S.v||isOwner())+' '+markInfo('duty:'+c.id+':'+dnn(wdate(d))):'<span class="m">'+esc(tr(isPrivateCal(c)&&!isOwner()?'Nothing planned':'Nobody'))+'</span>')
         +(isOwner()&&calMode(c)==='manual'?'<div class="seg" style="margin:0"><button class="pb" data-act="pickday" data-k="'+dnn(wdate(d))+'">'+esc(tr('Who takes this day?'))+'</button></div>'
           :isOwner()?'<div class="seg" style="margin:0"><button class="pb" data-act="swap" data-d="'+d+'">'+esc(tr(S.sw===d?'Cancel swap':S.sw!=null?'Swap with this day':'Swap day'))+'</button>'
           +'<select data-act="assign" data-d="'+d+'" aria-label="'+esc(tr('Choose a person for'))+' '+esc(dayName(d))+' '+esc(tr('only'))+'"><option value="">'+esc(tr('This day only...'))+'</option>'
@@ -1574,7 +1604,7 @@ function detailView(){
 }
 function choresView(c){
   var h='<button class="back" data-act="back">'+ico('back',20)+' Calendars</button><h1>'+esc(calName(c))+'</h1><p class="m">Chore table · every '+DN[c.day]+' at '+esc(c.time)+'. The table rotates every week.</p>';
-  if(isOwner())h+=ownerPanel(c);
+  if(isOwner())h+=ownerPanel(c)+delCalHTML(c);
   [0,1].forEach(function(off){
     var rows=choreWeek(c,off).filter(function(q){return mem(q.w)}).map(function(q){
       var ck='chore:'+c.id+':'+dnn(START)+':'+off+':'+q.ch;return '<div class="it" style="justify-content:space-between;min-height:44px;flex-wrap:wrap"><span class="t">'+esc(knownName(q.ch))+'</span><span class="chip">'+av(q.w,26)+esc(mem(q.w).n)+'</span>'+markBtn(ck,knownName(q.ch),q.w===S.v||isOwner())+markInfo(ck)+'</div>';
@@ -1735,7 +1765,7 @@ function plansView(){
   DB.plans.forEach(ensurePlanPeople);
   if(S.plan&&curPlan())return planView(curPlan());
   var h='<h2>'+esc(tr('Plans'))+'</h2>'+(DB.plans.length?'':'<p class="m">'+esc(tr('No plans yet. A plan is a table, like a cleaning rota on the wall.'))+'</p>')
-    +DB.plans.filter(function(p){return isOwner()||p.kind==='shift'||(mem(S.v)&&planHasMe(p))}).map(function(p){return '<button class="card" data-act="openplan" data-id="'+p.id+'"><div class="ic" style="background:'+(p.kind==='shift'?'linear-gradient(145deg,#FBCFE8,#F472B6)':'linear-gradient(145deg,#99F6E4,#2DD4BF)')+'">'+ico(p.kind==='shift'?'cal':'list',19)+'</div><div class="fl"><div class="t">'+esc(planTitle(p))+'</div><div class="m">'+esc(tr(p.kind==='shift'?'Shift plan':'Cleaning plan'))+' · '+planPeopleVisible(p).length+' '+esc(tr('names'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'}).join('');
+    +DB.plans.filter(function(p){return isOwner()||p.kind==='shift'||(mem(S.v)&&planHasMe(p))}).map(function(p){if(isOwner()&&S.confirmDelPlan===p.id)return delPlanHTML(p);return '<div style="display:flex;gap:6px;align-items:stretch"><button class="card" style="flex:1;min-width:0" data-act="openplan" data-id="'+p.id+'"><div class="ic" style="background:'+(p.kind==='shift'?'linear-gradient(145deg,#FBCFE8,#F472B6)':'linear-gradient(145deg,#99F6E4,#2DD4BF)')+'">'+ico(p.kind==='shift'?'cal':'list',19)+'</div><div class="fl"><div class="t">'+esc(planTitle(p))+'</div><div class="m">'+esc(tr(p.kind==='shift'?'Shift plan':'Cleaning plan'))+' · '+planPeopleVisible(p).length+' '+esc(tr('names'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'+(isOwner()?'<button class="pb danger" data-act="askdelplan" data-id="'+p.id+'" aria-label="'+esc(tr('Delete plan'))+': '+esc(planTitle(p))+'">🗑</button>':'')+'</div>'}).join('');
   if(isOwner())h+='<div class="seg"><button class="pb" data-act="newplan" data-v="rot">'+esc(tr('+ Cleaning plan'))+'</button><button class="pb" data-act="newplan" data-v="shift">'+esc(tr('+ Shift plan'))+'</button></div>';
   else if(!DB.plans.length)h+='<p class="m">'+esc(tr('Only the Owner can create plans.'))+'</p>';
   return h;
@@ -1745,6 +1775,7 @@ function planView(p){
   var o=isOwner(),h='<button class="back" data-act="pback">'+ico('back',17)+' '+esc(tr('Plans'))+'</button>';
   h+=o?'<input class="in" style="font-weight:700;font-size:20px;margin:6px 0" data-pf="title" aria-label="'+esc(tr('Plan title'))+'" value="'+esc(planTitle(p))+'"><textarea class="in" style="min-height:96px;padding:10px;width:100%" data-pf="notes" aria-label="'+esc(tr('Rules'))+'">'+esc(knownName(p.notes||''))+'</textarea>'
       :'<h1>'+esc(planTitle(p))+'</h1><p class="m" style="white-space:pre-line">'+esc(p.notes)+'</p>';
+  if(o)h+=delPlanHTML(p);
   if(p.kind!=='shift'&&o){
     /* owner: participant selection like Create-calendar "Who takes part?" —
        multi-select chips, max 4 people = 4 tasks (green when selected), then Random distributes */
@@ -1971,7 +2002,7 @@ document.addEventListener('click',function(e){
   if(a==='notifenable'){if(window.Notification&&Notification.requestPermission)Notification.requestPermission().then(function(){checkAlerts();render()});return}
   if(a==='tab'){S.tab=d.id;S.open=null;S.cc=null;S.pickDay=null;S.confirmMode=null;if(d.id!=='pl')S.plan=null;S.msg='';render();window.scrollTo(0,0);return}
   if(a==='open'){S.open=d.id;S.tab='cal';S.sw=null;render();window.scrollTo(0,0);return}
-  if(a==='back'){S.open=null;S.sw=null;render();window.scrollTo(0,0);return}
+  if(a==='back'){S.open=null;S.sw=null;S.confirmDelCal=null;render();window.scrollTo(0,0);return}
   if(a==='go'){S.screen='start';S.v=null;S.step=d.id;S.msg='';S.sel=null;S.photo=null;S.confirmDelFamily=null;S.confirmDelAcct=null;render();window.scrollTo(0,0);return}
   if(a==='families'){save();S.screen='start';S.step='';S.v=null;S.open=null;S.msg='';render();window.scrollTo(0,0);return}
   if(a==='switchfamily'){if(switchFamily(d.fid)){var sm=mem(DB.session);if(sm&&!sm.demo&&!sm.deleted)enterApp(sm.id);else{S.screen='start';S.step='';S.v=null;S.msg='';render();window.scrollTo(0,0)}}return}
@@ -2201,8 +2232,14 @@ document.addEventListener('click',function(e){
     if(tx){DB.chat.push({id:uid('m'),who:S.v,text:tx,ts:Date.now()});S.cm='';render();window.scrollTo(0,document.body.scrollHeight)}
     return;
   }
+  if(a==='askdelcal'){if(isOwner())S.confirmDelCal=d.id;render();return}
+  if(a==='canceldelcal'){S.confirmDelCal=null;render();return}
+  if(a==='delcal'){if(isOwner()){var dcid=d.id;DB.calendars=DB.calendars.filter(function(c){return c.id!==dcid});DB.events=(DB.events||[]).filter(function(e){return e.cal!==dcid});DB.tasks.forEach(function(t){if(t.cal===dcid)t.cal=''});Object.keys(DB.doneMarks||{}).forEach(function(k){if(k.indexOf('duty:'+dcid+':')===0||k.indexOf('chore:'+dcid+':')===0)delete DB.doneMarks[k]});if(S.open===dcid)S.open=null;S.confirmDelCal=null;S.pickDay=null;S.msg=tr('Calendar deleted.')}render();window.scrollTo(0,0);return}
+  if(a==='askdelplan'){if(isOwner())S.confirmDelPlan=d.id;render();return}
+  if(a==='canceldelplan'){S.confirmDelPlan=null;render();return}
+  if(a==='delplan'){if(isOwner()){var dpid=d.id;DB.plans=(DB.plans||[]).filter(function(p){return p.id!==dpid});Object.keys(DB.doneMarks||{}).forEach(function(k){if(k.indexOf('plan:'+dpid+':')===0)delete DB.doneMarks[k]});if(S.plan===dpid){S.plan=null;S.planSel=null;S.planPick=null;S.planParts=null}S.confirmDelPlan=null;S.msg=tr('Plan deleted.')}render();window.scrollTo(0,0);return}
   if(a==='openplan'){S.tab='pl';S.plan=d.id;S.planSel=null;S.planPick=null;S.planParts=null;render();window.scrollTo(0,0);return}
-  if(a==='pback'){S.plan=null;S.planSel=null;S.planPick=null;S.planParts=null;render();return}
+  if(a==='pback'){S.confirmDelPlan=null;S.plan=null;S.planSel=null;S.planPick=null;S.planParts=null;render();return}
   if(a==='newplan'){
     S.tab='pl';var sh=d.v==='shift';
     var np2={id:uid('p'),kind:sh?'shift':'rot',title:sh?'Shift plan':'Cleaning plan',notes:sh?'':'Everyone is responsible for one area per week.\nAreas change on Sundays.\nHand over areas clean and tidy.',areas:sh?['Day shift','Mid shift','Night shift']:['Small bathroom','Big bathroom','Living room + hallway','Trash'],people:sh?(ensureShiftPeople(),DB.shiftPeople.map(function(x){return x.n})):[],start:mondayStr(),n:sh?7:4,unit:sh?'day':'week',off:0,cells:{},hl:''};
