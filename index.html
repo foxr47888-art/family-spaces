@@ -1718,7 +1718,7 @@ function planAv(m,size){if(!m)return '';if(planSeesColor(m))return av(m.id,size)
    No inline background, so .pb[aria-pressed="true"] (teal) always wins. */
 function planEntryAv(p,e,size){var m=planEntryMember(p,e);if(m)return planAv(m,size);var c=isOwner()?planEntryColor(p,e):null;return '<span class="av" style="background:'+(c?soft(c):'#E5E7EB')+';color:'+(c?ink(soft(c)):'#4B5563')+';width:'+size+'px;height:'+size+'px" aria-hidden="true">'+esc((planEntryName(p,e)||'?')[0])+'</span>'}
 function planParts(p,entries){if(!S.planParts||S.planParts.id!==p.id)S.planParts={id:p.id,list:(p.people||[]).filter(function(e){return !entries||entries.indexOf(e)>-1})};if(entries)S.planParts.list=S.planParts.list.filter(function(e){return entries.indexOf(e)>-1});S.planParts.list=S.planParts.list.slice(0,4);return S.planParts.list}
-function planPersonChip(p,e,act,attrs,sel){var mm=planEntryMember(p,e);return '<button class="pb personchip" data-act="'+act+'" '+attrs+' aria-pressed="'+!!sel+'">'+planEntryAv(p,e,20)+' '+esc(planEntryName(p,e))+(mm&&mm.demo?' ('+esc(tr('demo'))+')':'')+(sel?' ✓':'')+'</button>'}
+function planPersonChip(p,e,act,attrs,sel,dim){var mm=planEntryMember(p,e);return '<button class="pb personchip" data-act="'+act+'" '+attrs+' aria-pressed="'+!!sel+'"'+(dim?' style="opacity:.45"':'')+'>'+planEntryAv(p,e,20)+' '+esc(planEntryName(p,e))+(mm&&mm.demo?' ('+esc(tr('demo'))+')':'')+(sel?' ✓':'')+'</button>'}
 function ensurePlanPeople(p){
   if(p.kind==='shift'){ensureShiftPeople();return p.people}
   if(!Array.isArray(p.people))p.people=[];
@@ -1752,7 +1752,7 @@ function planView(p){
     planPeopleVisible(p).forEach(function(e){if(topEntries.indexOf(e)<0)topEntries.push(e)});
     var parts=planParts(p,topEntries);
     h+='<div class="lab">'+esc(tr('Who takes part?'))+'</div><div class="seg" aria-label="'+esc(tr('Who takes part?'))+'">'
-      +topEntries.map(function(e){return planPersonChip(p,e,'psel','data-v="'+esc(e)+'"',parts.indexOf(e)>-1)}).join('')
+      +topEntries.map(function(e){return planPersonChip(p,e,'psel','data-v="'+esc(e)+'"',parts.indexOf(e)>-1,parts.length>=4&&parts.indexOf(e)<0)}).join('')
       +'</div><button class="btnp" data-act="prandom" style="margin:2px 0 6px">🎲 '+esc(tr('Random — distribute areas'))+'</button>'
       +'<p class="m" role="status" style="margin:4px 0 0">'+esc(tr('You can select up to 4 people — one per task.'))+' ('+parts.length+'/4) '+esc(tr('Select the people, then press Random — the app distributes the areas.'))+' '+esc(tr('Tap an area, then pick a person from the list.'))+'</p>'+msgBox();
   }else{
@@ -2211,7 +2211,7 @@ document.addEventListener('click',function(e){
   if(a==='sppick'){var takenSp=(DB.shiftPeople||[]).some(function(x){return x.c===d.c&&x.n!==S.shiftEdit});if(takenSp)S.msg=tr('That color is already taken. Please choose another one.');else{S.shiftColor=d.c;S.msg=''}render();return}
   if(a==='spedit'){var sx=(DB.shiftPeople||[])[+d.i];if(sx){S.shiftEdit=sx.n;S.spname=sx.n;S.shiftColor=sx.c;S.msg=''}render();return}
   if(a==='spcancel'){S.shiftEdit=null;S.spname='';S.shiftColor=null;S.msg='';render();return}
-  if(a==='psel'){var ps=curPlan();if(ps&&isOwner()&&ps.kind!=='shift'){ensurePlanPeople(ps);var pl=planParts(ps);var pi=pl.indexOf(d.v);if(pi>-1){pl.splice(pi,1);S.msg=''}else if(pl.length>=4){S.msg=tr('You can select up to 4 people — one per task.')}else{pl.push(d.v);S.msg=''}S.planSel=pi>-1?null:d.v;S.planFlash=null}render();return}
+  if(a==='psel'){var ps=curPlan();if(ps&&isOwner()&&ps.kind!=='shift'){ensurePlanPeople(ps);var pl=planParts(ps);var pi=pl.indexOf(d.v);if(pi>-1){pl.splice(pi,1);S.msg=''}else if(pl.length>=4){S.msg=tr('You can select up to 4 people — one per task.');S.planSel=null}else{pl.push(d.v);S.msg='';S.planSel=d.v}if(pi>-1)S.planSel=null;S.planFlash=null}render();return}
   if(a==='prandom'){var pr=curPlan();if(pr&&isOwner()&&pr.kind!=='shift'){ensurePlanPeople(pr);var sel=planParts(pr).slice(0,4);
     if(!sel.length){S.msg=tr('Select at least one person first.')}
     else{for(var si=sel.length-1;si>0;si--){var sj=Math.floor(Math.random()*(si+1)),st=sel[si];sel[si]=sel[sj];sel[sj]=st}
