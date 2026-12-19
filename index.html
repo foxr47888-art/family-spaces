@@ -296,9 +296,22 @@ body.fsBackDrag #app{box-shadow:calc(var(--dir)*-18px) 0 44px rgba(8,45,38,.28);
 #fsShade{position:fixed;top:0;bottom:0;inset-inline-start:0;width:34px;z-index:55;pointer-events:none;opacity:0;background:linear-gradient(to inline-end,rgba(8,45,38,.22),transparent)}
 [dir="rtl"] #fsShade{background:linear-gradient(to left,rgba(8,45,38,.22),transparent)}
 [dir="ltr"] #fsShade{background:linear-gradient(to right,rgba(8,45,38,.22),transparent)}
+/* --- sliding liquid-glass tab pill (v179) --- */
+nav>div{position:relative}
+#navPill{position:absolute;top:4px;bottom:4px;left:0;width:0;opacity:0;pointer-events:none;z-index:0;will-change:transform,width;transition:transform .54s cubic-bezier(.3,1.28,.36,1),width .54s cubic-bezier(.3,1.28,.36,1),opacity .22s ease}
+#navPill.fsNoAnim{transition:none!important}
+#navPill i{display:block;width:100%;height:100%;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(38,211,178,.96),rgba(20,184,152,.95) 45%,rgba(11,122,104,.96));border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -10px 18px rgba(4,70,58,.28),inset 1px 0 0 rgba(255,255,255,.28),inset -1px 0 0 rgba(255,255,255,.18),0 8px 20px rgba(0,0,0,.28),0 0 0 .5px rgba(255,255,255,.08);transform-origin:center}
+#navPill i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 38%,transparent 58%),linear-gradient(105deg,transparent 18%,rgba(255,255,255,.30) 42%,transparent 64%)}
+#navPill i::after{content:"";position:absolute;left:8%;right:8%;top:2px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.38),transparent);filter:blur(1px)}
+@keyframes fsPillTravel{0%{transform:scale(1,1)}32%{transform:scale(1.24,.93)}58%{transform:scale(1.13,.97)}78%{transform:scale(.965,1.035)}90%{transform:scale(1.02,.995)}100%{transform:scale(1,1)}}
+#navPill.fsPillLand i{animation:fsPillTravel .56s cubic-bezier(.32,.72,.24,1) both}
+nav button{position:relative;z-index:1;transition:transform .18s var(--spring),color .32s ease,opacity .2s ease}
+nav button svg{transition:transform .3s var(--spring2)}
+nav button[aria-current="true"]{color:#fff;background:transparent;box-shadow:none}
 @media (prefers-reduced-motion:reduce){
 #app.fsPush,#app.fsPop,#app.fsFade,#app.fsTabR,#app.fsTabL,.fsItem,.fsSheetIn,.nbanner.fsIn,.note.fsIn,.donebtn.fsJustDone,.gcheck.fsJustDone,body.fsBadgePop .nbadge,nav button.fsNavPop svg,.mc.fsDayPop,.miniDay.fsDayPop,.mg.fsMonthNext,.mg.fsMonthPrev,.miniCal.fsMonthNext,.miniCal.fsMonthPrev{animation:none!important}
 .pb,.btnp,.back,.ib,.sw,.iconBtn,nav button,.drawerItem,.whiteBar,button.card,.gcheck,.donebtn,.miniDay,.mc,.drawer,.drawerOverlay,#splash,.splash-card{transition:none!important}
+#navPill{transition:none!important}#navPill.fsPillLand i{animation:none!important}
 }
 </style>
 </head>
@@ -310,6 +323,7 @@ body.fsBackDrag #app{box-shadow:calc(var(--dir)*-18px) 0 44px rgba(8,45,38,.28);
 </div>
 <div id="drawer"></div>
 <nav aria-label="Hauptnavigation" id="nav"><div>
+<span id="navPill" aria-hidden="true"><i></i></span>
 <button data-act="tab" data-id="ov" id="t-ov"></button>
 <button data-act="tab" data-id="cal" id="t-cal"></button>
 <button data-act="tab" data-id="tk" id="t-tk"></button>
@@ -2435,10 +2449,45 @@ var TABS=['ov','cal','tk','pl','ch'];
 function depth(){if(S.screen!=='app')return 0;if(S.open||S.cc||S.plan||S.tab==='fam'||S.tab==='set')return 2;return 1}
 function screenKey(){return [S.screen,S.step||'',S.tab||'',S.open||'',S.cc?'cc':'',S.plan||''].join('|')}
 var lastKey=null,lastDepth=0,lastTab=S.tab,lastUnread=null,lastBanner='',lastNotif=false,lastPickDay=null,lastPlanPick=null;
+/* --- sliding tab pill: measure active tab, spring + stretch --- */
+var navPill=null,pillReady=false,pillTab=null;
+function positionPill(animate){
+  var nav=document.getElementById('nav');if(!nav)return;
+  if(!navPill)navPill=document.getElementById('navPill');
+  if(!navPill)return;
+  var btn=TABS.indexOf(S.tab)>-1?document.getElementById('t-'+S.tab):null;
+  if(S.screen!=='app'||!btn||nav.style.display==='none'){
+    navPill.style.opacity='0';pillReady=false;pillTab=null;return;
+  }
+  var x=btn.offsetLeft,w=btn.offsetWidth;
+  if(!w)return;
+  var instant=!animate||!pillReady||reduced;
+  if(instant)navPill.classList.add('fsNoAnim');
+  navPill.style.width=w+'px';
+  navPill.style.transform='translateX('+x+'px)';
+  navPill.style.opacity='1';
+  if(instant){
+    void navPill.offsetWidth;
+    navPill.classList.remove('fsNoAnim');pillReady=true;
+  }else if(pillTab!==S.tab){
+    navPill.classList.remove('fsPillLand');void navPill.offsetWidth;
+    navPill.classList.add('fsPillLand');
+  }
+  pillTab=S.tab;
+}
+var pillResizeT=null;
+function pillRelayout(){
+  if(pillResizeT)cancelAnimationFrame(pillResizeT);
+  pillResizeT=requestAnimationFrame(function(){positionPill(false)});
+}
+window.addEventListener('resize',pillRelayout);
+window.addEventListener('orientationchange',pillRelayout);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pillRelayout);
 var origRender=render;
 render=function(){
   var key=screenKey(),dep=depth(),tab=S.tab;
   origRender();
+  positionPill(true);
   var app=appEl();if(!app)return;
   /* month slide */
   if(S._monthDir){var mg=app.querySelectorAll('.mg,.miniCal');for(var i=0;i<mg.length;i++)mg[i].classList.add(S._monthDir>0?'fsMonthNext':'fsMonthPrev');S._monthDir=0}
@@ -2478,6 +2527,7 @@ render=function(){
   if(tab!==lastTab){var nb=document.getElementById('t-'+tab);if(nb){nb.classList.remove('fsNavPop');void nb.offsetWidth;nb.classList.add('fsNavPop')}}
   lastKey=key;lastDepth=dep;lastTab=tab;
 };
+positionPill(false);
 /* --- month navigation buttons --- */
 document.addEventListener('click',function(e){
   var t=e.target.closest&&e.target.closest('[data-act="mprev"],[data-act="mnext"]');if(!t)return;
