@@ -238,6 +238,68 @@ html[data-theme="dark"] .drawerItem.switchAcct{color:#FFD34D}
 .drawerConfirm{margin:8px 0;padding:12px;border:1px solid rgba(214,69,91,.45);border-radius:16px;background:rgba(214,69,91,.08)}
 .drawerConfirm p{margin:0 0 10px;font-size:14px}
 @media (prefers-reduced-motion:reduce){.drawer,.drawerOverlay{transition:none}}
+
+/* ===== iOS-like motion (v178): springs, push/pop, sheets, gestures ===== */
+:root{--spring:cubic-bezier(.32,.72,.24,1);--spring2:cubic-bezier(.2,.9,.25,1.18);--dir:1}
+[dir="rtl"]{--dir:-1}
+#app{will-change:transform,opacity}
+button,.whiteBar,.card,.drawerItem,.glassRow{-webkit-tap-highlight-color:transparent}
+.pb,.btnp,.back,.ib,.sw,.iconBtn,nav button,.drawerItem,.whiteBar,button.card,.gcheck,.donebtn,.miniDay,.mc,.pchip,.personchip{transition:transform .18s var(--spring),background-color .25s ease,box-shadow .25s ease,opacity .2s ease}
+.pb:active,.btnp:active,.back:active,.ib:active,.iconBtn:active,nav button:active{transform:scale(.94)}
+.whiteBar:active,button.card:active,.drawerItem:active{transform:scale(.975)}
+.sw:active,.pchip:active,.personchip:active{transform:scale(.92)}
+.mc:active,.miniDay:active{transform:scale(.9)}
+.gcheck:active,.donebtn:active{transform:scale(.85)}
+@keyframes fsPush{from{opacity:.35;transform:translateX(calc(var(--dir)*64px)) scale(.985)}to{opacity:1;transform:none}}
+@keyframes fsPop{from{opacity:.45;transform:translateX(calc(var(--dir)*-44px)) scale(.99)}to{opacity:1;transform:none}}
+@keyframes fsFade{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:none}}
+@keyframes fsTabR{from{opacity:.4;transform:translateX(calc(var(--dir)*34px))}to{opacity:1;transform:none}}
+@keyframes fsTabL{from{opacity:.4;transform:translateX(calc(var(--dir)*-34px))}to{opacity:1;transform:none}}
+#app.fsPush{animation:fsPush .44s var(--spring) both}
+#app.fsPop{animation:fsPop .4s var(--spring) both}
+#app.fsFade{animation:fsFade .38s var(--spring) both}
+#app.fsTabR{animation:fsTabR .36s var(--spring) both}
+#app.fsTabL{animation:fsTabL .36s var(--spring) both}
+@keyframes fsRise{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+.fsItem{animation:fsRise .52s var(--spring) both;animation-delay:calc(var(--i,0)*38ms)}
+@keyframes fsSheetUp{from{opacity:0;transform:translateY(46px) scale(.98)}to{opacity:1;transform:none}}
+.fsSheetIn{animation:fsSheetUp .46s var(--spring2) both}
+@keyframes fsExpand{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+[data-plan-picker].fsSheetIn{animation:fsExpand .38s var(--spring) both}
+@keyframes fsBanner{from{opacity:0;transform:translateY(-18px) scale(.97)}to{opacity:1;transform:none}}
+.nbanner.fsIn,.note.fsIn{animation:fsBanner .45s var(--spring2) both}
+@keyframes fsCheckPop{0%{transform:scale(.6)}55%{transform:scale(1.28)}100%{transform:scale(1)}}
+.donebtn.fsJustDone,.gcheck.fsJustDone{animation:fsCheckPop .48s var(--spring2) both}
+@keyframes fsBadge{0%{transform:scale(.4)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+body.fsBadgePop .nbadge{animation:fsBadge .55s var(--spring2) both}
+@keyframes fsNavPop{0%{transform:scale(.8) translateY(2px)}55%{transform:scale(1.18) translateY(-2px)}100%{transform:scale(1)}}
+nav button.fsNavPop svg{animation:fsNavPop .45s var(--spring2) both}
+@keyframes fsDayPop{0%{transform:scale(.82);box-shadow:0 0 0 0 rgba(18,181,152,.45)}60%{transform:scale(1.08)}100%{transform:scale(1);box-shadow:0 0 0 12px rgba(18,181,152,0)}}
+.mc.fsDayPop,.miniDay.fsDayPop{animation:fsDayPop .45s var(--spring2) both}
+@keyframes fsMonthNext{from{opacity:.3;transform:translateX(calc(var(--dir)*46px))}to{opacity:1;transform:none}}
+@keyframes fsMonthPrev{from{opacity:.3;transform:translateX(calc(var(--dir)*-46px))}to{opacity:1;transform:none}}
+.mg.fsMonthNext,.miniCal.fsMonthNext{animation:fsMonthNext .4s var(--spring) both}
+.mg.fsMonthPrev,.miniCal.fsMonthPrev{animation:fsMonthPrev .4s var(--spring) both}
+.mg,.miniCal{touch-action:pan-y}
+.mt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mnav{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;flex:none;font-size:18px;line-height:1}
+.miniHead .mm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.miniHead .mnav{width:30px;height:30px;min-height:30px;font-size:15px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.drawer{transition:transform .4s var(--spring);will-change:transform}
+.drawerOverlay{transition:opacity .32s ease;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.drawerItem{transition:transform .18s var(--spring),background-color .2s ease}
+#splash{transition:opacity .5s ease,visibility .5s ease,transform .5s var(--spring)}
+#splash.hide{transform:scale(1.045)}
+#splash.hide .splash-card{transform:scale(.96);opacity:.6}
+.splash-card{transition:transform .5s var(--spring),opacity .5s ease}
+body.fsBackDrag{overflow-x:hidden}
+body.fsBackDrag #app{box-shadow:calc(var(--dir)*-18px) 0 44px rgba(8,45,38,.28);border-radius:22px}
+#fsShade{position:fixed;top:0;bottom:0;inset-inline-start:0;width:34px;z-index:55;pointer-events:none;opacity:0;background:linear-gradient(to inline-end,rgba(8,45,38,.22),transparent)}
+[dir="rtl"] #fsShade{background:linear-gradient(to left,rgba(8,45,38,.22),transparent)}
+[dir="ltr"] #fsShade{background:linear-gradient(to right,rgba(8,45,38,.22),transparent)}
+@media (prefers-reduced-motion:reduce){
+#app.fsPush,#app.fsPop,#app.fsFade,#app.fsTabR,#app.fsTabL,.fsItem,.fsSheetIn,.nbanner.fsIn,.note.fsIn,.donebtn.fsJustDone,.gcheck.fsJustDone,body.fsBadgePop .nbadge,nav button.fsNavPop svg,.mc.fsDayPop,.miniDay.fsDayPop,.mg.fsMonthNext,.mg.fsMonthPrev,.miniCal.fsMonthNext,.miniCal.fsMonthPrev{animation:none!important}
+.pb,.btnp,.back,.ib,.sw,.iconBtn,nav button,.drawerItem,.whiteBar,button.card,.gcheck,.donebtn,.miniDay,.mc,.drawer,.drawerOverlay,#splash,.splash-card{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -758,6 +820,7 @@ I18N.de["Delete the plan {name}? Its table and assignments are removed for every
 I18N.ar["Delete the plan {name}? Its table and assignments are removed for everyone. Other plans stay."]="حذف خطة {name}؟ ستُزال جدولها وإسناداتها عن الجميع. وتبقى الخطط الأخرى.";
 I18N.de["Yes, delete plan"]="Ja, Plan löschen";I18N.ar["Yes, delete plan"]="نعم، احذف الخطة";
 I18N.de["Plan deleted."]="Plan gelöscht.";I18N.ar["Plan deleted."]="حُذفت الخطة.";
+I18N.de["Previous month"]="Vorheriger Monat";I18N.ar["Previous month"]="الشهر السابق";I18N.de["Next month"]="Nächster Monat";I18N.ar["Next month"]="الشهر التالي";
 I18N.de["Your marked days only — other people's appointments in this calendar are private."]="Nur deine markierten Tage – Termine anderer Personen in diesem Kalender sind privat.";
 I18N.ar["Your marked days only — other people's appointments in this calendar are private."]="أيامك المعلّمة فقط — مواعيد غيرك في هذا التقويم خاصة.";
 function tr(s,vars){var x=(LANG!=='en'&&I18N[LANG]&&I18N[LANG][s])||s;if(vars)Object.keys(vars).forEach(function(k){x=x.split('{'+k+'}').join(vars[k])});return x}
@@ -1289,16 +1352,18 @@ function taskRow(t,showWho){
   return '<div class="it'+(t.done?' done':'')+'"><button class="donebtn" data-act="donetask" data-id="'+t.id+'" aria-label="'+esc(tr(t.done?'Mark not done':'Mark done'))+': '+esc(t.title)+'" aria-pressed="'+!!t.done+'">'+(t.done?'✓':'')+'</button>'
     +'<div class="fl"><div class="t">'+esc(t.title)+'</div><div class="m">'+(showWho&&m?esc(m.n)+' · ':'')+tr(t.vis==='public'?'Everyone sees this':'Private')+(timeRange(t)?' · 🕐 '+esc(timeRange(t)):'')+(t.cal&&cal(t.cal)?' · '+esc(calName(cal(t.cal))):'')+(t.done?' · ✓ '+tr('Done')+(t.doneBy&&mem(t.doneBy)?' · '+tr('Done by')+' '+mem(t.doneBy).n:'')+(t.doneAt?' · '+markTime(t.doneAt):''):'')+'</div></div></div>';
 }
+function viewMonth(){return new Date(now.getFullYear(),now.getMonth()+(S.moOff||0),1)}
 function monthGridHTML(cellFor){
-  var y=now.getFullYear(),mo=now.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
-  var h='<div class="mg"><div class="mt">'+now.toLocaleDateString(locale(),{month:'long',year:'numeric'})+'</div><div class="mgrid">'
+  var vm=viewMonth(),y=vm.getFullYear(),mo=vm.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
+  var isCur=(y===now.getFullYear()&&mo===now.getMonth());
+  var h='<div class="mg" data-month-swipe="1"><div class="mt"><button type="button" class="pb mnav" data-act="mprev" aria-label="'+esc(tr('Previous month'))+'">‹</button><span>'+vm.toLocaleDateString(locale(),{month:'long',year:'numeric'})+'</span><button type="button" class="pb mnav" data-act="mnext" aria-label="'+esc(tr('Next month'))+'">›</button></div><div class="mgrid">'
     +DN.map(function(d,i){return '<span class="mh">'+esc(dayName(i))+'</span>'}).join('');
   for(var i=0;i<f;i++)h+='<span></span>';
   for(var d=1;d<=n;d++){var dt=new Date(y,mo,d),cell=cellFor(dt)||{};
     if(typeof cell==='string')cell={inner:cell};
     var sty=cell.bg?' style="background:'+cell.bg+';color:'+(cell.fg||'#fff')+'"':'';
-    h+=cell.act?'<button type="button" class="mc'+(d===now.getDate()?' td':'')+'"'+sty+' data-act="'+cell.act+'" data-k="'+cell.k+'" aria-label="'+d+'">'+d+(cell.inner||'')+'</button>'
-      :'<span class="mc'+(d===now.getDate()?' td':'')+'"'+sty+'>'+d+(cell.inner||'')+'</span>'}
+    h+=cell.act?'<button type="button" class="mc'+(isCur&&d===now.getDate()?' td':'')+'"'+sty+' data-act="'+cell.act+'" data-k="'+cell.k+'" aria-label="'+d+'">'+d+(cell.inner||'')+'</button>'
+      :'<span class="mc'+(isCur&&d===now.getDate()?' td':'')+'"'+sty+'>'+d+(cell.inner||'')+'</span>'}
   return h+'</div></div>';
 }
 /* duty assignments for a date: [{cal,member}] for shared duty calendars */
@@ -1364,8 +1429,9 @@ function membersBlock(){
     +'<button class="btnp" data-act="familyplace">'+esc(tr('Open the Family place'))+'</button></div>';
 }
 function miniCalendar(){
-  var y=now.getFullYear(),mo=now.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
-  var h='<div class="miniCal"><div class="miniHead"><span class="mm">'+esc(now.toLocaleDateString(locale(),{month:'long',year:'numeric'}))+'</span><span class="todayPill">'+esc(tr('Today'))+' '+now.getDate()+'</span></div><div class="miniGrid">'
+  var vm=viewMonth(),y=vm.getFullYear(),mo=vm.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
+  var isCur=(y===now.getFullYear()&&mo===now.getMonth());
+  var h='<div class="miniCal" data-month-swipe="1"><div class="miniHead"><button type="button" class="mnav" data-act="mprev" aria-label="'+esc(tr('Previous month'))+'">‹</button><span class="mm">'+esc(vm.toLocaleDateString(locale(),{month:'long',year:'numeric'}))+'</span><span class="todayPill">'+esc(tr('Today'))+' '+now.getDate()+'</span><button type="button" class="mnav" data-act="mnext" aria-label="'+esc(tr('Next month'))+'">›</button></div><div class="miniGrid">'
     +[0,1,2,3,4,5,6].map(function(i){return '<span class="mh2">'+esc(dayName(i).slice(0,LANG==='ar'?1:2))+'</span>'}).join('');
   for(var i=0;i<f;i++)h+='<span></span>';
   for(var d=1;d<=n;d++){var dt=new Date(y,mo,d),ix=Math.round((dt-START)/864e5),cols=[];
@@ -1373,7 +1439,7 @@ function miniCalendar(){
     if(ix>=0&&ix<7){DB.events.forEach(function(e){var c=cal(e.cal);if(c&&canSee(S.v,c)&&entryVisible(c,c.owner)&&e.day===ix)cols.push(c.c)});
       DB.tasks.forEach(function(t){if(seeT(t)&&t.day===ix&&!t.done&&mem(t.who))cols.push(mem(t.who).c)});}
     cols=cols.filter(function(c,i){return cols.indexOf(c)===i}).slice(0,3);
-    h+='<button class="miniDay'+(d===now.getDate()?' td':'')+'" data-act="tab" data-id="cal" aria-label="'+d+'">'+d+(cols.length?'<span class="miniDots">'+cols.map(function(c){return '<i style="background:'+vcol(c)+'"></i>'}).join('')+'</span>':'')+'</button>'}
+    h+='<button class="miniDay'+(isCur&&d===now.getDate()?' td':'')+'" data-act="tab" data-id="cal" aria-label="'+d+'">'+d+(cols.length?'<span class="miniDots">'+cols.map(function(c){return '<i style="background:'+vcol(c)+'"></i>'}).join('')+'</span>':'')+'</button>'}
   return h+'</div></div>';
 }
 function heroRows(){
@@ -1527,7 +1593,7 @@ function dayPicker(c){
   if(S.pickDay==null||!isOwner())return '';
   var dt=new Date(Math.floor(S.pickDay)*864e5),cur=asg(c,dt),e=manualEntry(c,dt)||{};
   var label=dt.toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
-  return '<div class="card col"><div class="t">'+esc(label)+' · '+esc(tr('Who takes this day?'))+'</div><div class="seg">'
+  return '<div class="card col fsSheet"><div class="t">'+esc(label)+' · '+esc(tr('Who takes this day?'))+'</div><div class="seg">'
     +pickerMembers().map(function(m){return '<button class="pb" data-act="pickwho" data-id="'+m.id+'" aria-pressed="'+(cur===m.id)+'">'+av(m.id,20)+' '+esc(m.n)+(m.demo?' ('+esc(tr('demo'))+')':'')+'</button>'}).join('')
     +'<button class="pb danger" data-act="picknone" aria-pressed="'+(!cur)+'">'+esc(tr('Nobody / remove'))+'</button></div>'
     +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="m">'+esc(tr('Start'))+' <input id="ptime" type="time" class="in" value="'+esc(e.time||'')+'"></label>'
@@ -2355,16 +2421,244 @@ ensureColors();checkAlerts();applyLang();render();
 setInterval(function(){if(checkAlerts()&&S.screen==='app')render()},60000);
 
 
-/* drawer swipe-to-close + Escape */
-var _drawerTouchX=null;
-document.addEventListener('touchstart',function(e){if(S.drawer&&e.target.closest&&e.target.closest('.drawer'))_drawerTouchX=e.touches[0].clientX},{passive:true});
-document.addEventListener('touchend',function(e){
-  if(_drawerTouchX===null||!S.drawer)return;
-  var dx=e.changedTouches[0].clientX-_drawerTouchX;_drawerTouchX=null;
-  var rtl=document.documentElement.dir==='rtl';
-  if((!rtl&&dx<-60)||(rtl&&dx>60)){S.drawer=false;S.confirmDeleteGroup=false;render()}
-},{passive:true});
+/* drawer gestures: see iOS motion block below */
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.drawer){S.drawer=false;S.confirmDeleteGroup=false;render()}});
+
+/* ===== iOS-like motion: transitions + gestures (v178) ===== */
+(function(){
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rtl(){return document.documentElement.dir==='rtl'}
+function appEl(){return document.getElementById('app')}
+var shade=document.createElement('div');shade.id='fsShade';document.body.appendChild(shade);
+/* --- screen transition detection --- */
+var TABS=['ov','cal','tk','pl','ch'];
+function depth(){if(S.screen!=='app')return 0;if(S.open||S.cc||S.plan||S.tab==='fam'||S.tab==='set')return 2;return 1}
+function screenKey(){return [S.screen,S.step||'',S.tab||'',S.open||'',S.cc?'cc':'',S.plan||''].join('|')}
+var lastKey=null,lastDepth=0,lastTab=S.tab,lastUnread=null,lastBanner='',lastNotif=false,lastPickDay=null,lastPlanPick=null;
+var origRender=render;
+render=function(){
+  var key=screenKey(),dep=depth(),tab=S.tab;
+  origRender();
+  var app=appEl();if(!app)return;
+  /* month slide */
+  if(S._monthDir){var mg=app.querySelectorAll('.mg,.miniCal');for(var i=0;i<mg.length;i++)mg[i].classList.add(S._monthDir>0?'fsMonthNext':'fsMonthPrev');S._monthDir=0}
+  /* sheets: animate only when newly opened */
+  var sheet=app.querySelector('.fsSheet');
+  if(sheet){if(S.pickDay!==lastPickDay)sheet.classList.add('fsSheetIn');else sheet.style.animation='none'}
+  lastPickDay=S.pickDay;
+  var picker=app.querySelector('[data-plan-picker]');
+  if(picker){if(S.planPick!==lastPlanPick)picker.classList.add('fsSheetIn');else picker.style.animation='none'}
+  lastPlanPick=S.planPick;
+  var panel=app.querySelector('.card[role="region"]');
+  if(panel&&S.notifOpen&&!lastNotif)panel.classList.add('fsSheetIn');
+  lastNotif=!!S.notifOpen;
+  var banner=app.querySelector('.nbanner'),note=app.querySelector('.note[role="alert"]');
+  if(banner&&banner.textContent!==lastBanner)banner.classList.add('fsIn');
+  lastBanner=banner?banner.textContent:'';
+  if(note&&S.msg&&S._msgSeen!==S.msg){note.classList.add('fsIn');S._msgSeen=S.msg}
+  if(!S.msg)S._msgSeen='';
+  /* bell badge bounce only when unread grows */
+  try{var un=(S.screen==='app')?unreadAlerts().length:0;
+    if(lastUnread!==null&&un>lastUnread){document.body.classList.remove('fsBadgePop');void document.body.offsetWidth;document.body.classList.add('fsBadgePop')}
+    lastUnread=un}catch(e){}
+  if(reduced||key===lastKey){lastKey=key;lastDepth=dep;lastTab=tab;return}
+  var cls='fsFade';
+  if(lastKey!==null){
+    if(dep>lastDepth)cls='fsPush';
+    else if(dep<lastDepth)cls='fsPop';
+    else if(TABS.indexOf(tab)>-1&&TABS.indexOf(lastTab)>-1&&tab!==lastTab)
+      cls=TABS.indexOf(tab)>TABS.indexOf(lastTab)?'fsTabR':'fsTabL';
+  }
+  app.classList.remove('fsPush','fsPop','fsFade','fsTabR','fsTabL');
+  void app.offsetWidth;
+  app.classList.add(cls);
+  /* stagger list items */
+  var items=app.querySelectorAll('.whiteBar,.card,.day,.glassRow,.heroCal,.bub');
+  for(var j=0;j<items.length&&j<14;j++){items[j].style.setProperty('--i',j);items[j].classList.add('fsItem')}
+  if(tab!==lastTab){var nb=document.getElementById('t-'+tab);if(nb){nb.classList.remove('fsNavPop');void nb.offsetWidth;nb.classList.add('fsNavPop')}}
+  lastKey=key;lastDepth=dep;lastTab=tab;
+};
+/* --- month navigation buttons --- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[data-act="mprev"],[data-act="mnext"]');if(!t)return;
+  var d=t.dataset.act==='mnext'?1:-1;
+  S.moOff=(S.moOff||0)+d;S._monthDir=d;render();
+});
+/* --- checkmark pop + day pop (after the app's own click handler renders) --- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[data-act="markdone"],[data-act="donetask"],.mc,.miniDay');if(!t)return;
+  var act=t.dataset.act,k=t.dataset.k,id=t.dataset.id;
+  setTimeout(function(){
+    var app=appEl();if(!app)return;
+    if(act==='markdone'&&k){var b=app.querySelector('[data-act="markdone"][data-k="'+k+'"]');if(b)b.classList.add('fsJustDone')}
+    else if(act==='donetask'&&id){var b2=app.querySelector('[data-act="donetask"][data-id="'+id+'"]');if(b2)b2.classList.add('fsJustDone')}
+    else if(t.classList&&(t.classList.contains('mc')||t.classList.contains('miniDay'))){
+      var cells=app.querySelectorAll('.mc,.miniDay');
+      for(var i=0;i<cells.length;i++)if(cells[i].textContent===t.textContent&&cells[i].className===t.className)cells[i].classList.add('fsDayPop');
+    }
+  },30);
+});
+/* --- drawer open/close animation --- */
+var drawerBox=document.getElementById('drawer'),drawerClosing=false,drawerBypass=false;
+function drawerWrap(){return drawerBox?drawerBox.querySelector('.drawerWrap'):null}
+if(drawerBox&&window.MutationObserver){
+  new MutationObserver(function(){
+    var w=drawerWrap();
+    if(w&&w.classList.contains('open')&&!w.dataset.fsIn&&!drawerClosing){
+      w.dataset.fsIn='1';
+      if(reduced||w.dataset.fsDrag)return;
+      w.classList.remove('open');void w.offsetWidth;
+      requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('open')})});
+    }
+  }).observe(drawerBox,{childList:true});
+}
+function closeDrawerAnimated(done){
+  var w=drawerWrap();
+  if(!w||reduced){S.drawer=false;S.confirmDeleteGroup=false;render();if(done)done();return}
+  drawerClosing=true;w.classList.remove('open');
+  setTimeout(function(){drawerClosing=false;S.drawer=false;S.confirmDeleteGroup=false;render();if(done)done()},340);
+}
+document.addEventListener('click',function(e){
+  if(drawerBypass||!S.drawer)return;
+  var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;
+  var a=t.dataset.act;
+  if(a==='drawerclose'){e.stopPropagation();e.preventDefault();closeDrawerAnimated();return}
+  if(t.closest('.drawer')&&['setlang','settheme','themequick','askdeletegroup','canceldeletegroup','deletegroup'].indexOf(a)<0){
+    e.stopPropagation();e.preventDefault();
+    closeDrawerAnimated(function(){drawerBypass=true;t.click();drawerBypass=false});
+  }
+},true);
+/* --- touch gestures --- */
+var G=null,suppressClick=false;
+document.addEventListener('click',function(e){
+  if(suppressClick){suppressClick=false;e.stopPropagation();e.preventDefault()}
+},true);
+function subScreen(){return S.screen==='app'&&(S.open||S.cc||S.plan||S.tab==='fam'||S.tab==='set')}
+function goBack(){
+  if(S.open){S.open=null;S.sw=null;S.confirmDelCal=null}
+  else if(S.cc){S.cc=null;S.msg=''}
+  else if(S.plan){S.confirmDelPlan=null;S.plan=null;S.planSel=null;S.planPick=null;S.planParts=null}
+  else{S.tab='ov'}
+  S.pickDay=null;render();window.scrollTo(0,0);
+}
+function setDrawerDrag(px){
+  var w=drawerWrap();if(!w)return;
+  var dr=w.querySelector('.drawer'),ov=w.querySelector('.drawerOverlay');
+  var width=dr?dr.offsetWidth:300,openPx=rtl()?-px:px;
+  var closed=rtl()?width:-width;
+  var x=closed+(0-closed)*Math.max(0,Math.min(1,openPx/width));
+  if(dr){dr.style.transition='none';dr.style.transform='translateX('+x+'px)'}
+  if(ov)ov.style.opacity=Math.max(0,Math.min(1,openPx/width));
+}
+function clearDrawerDrag(){
+  var w=drawerWrap();if(!w)return;
+  var dr=w.querySelector('.drawer'),ov=w.querySelector('.drawerOverlay');
+  if(dr){dr.style.transition='';dr.style.transform=''}
+  if(ov)ov.style.opacity='';
+}
+document.addEventListener('touchstart',function(e){
+  if(e.touches.length!==1||reduced)return;
+  var t=e.touches[0],el=e.target;
+  if(el.closest&&el.closest('input,select,textarea'))return;
+  var edgeX=rtl()?window.innerWidth-t.clientX:t.clientX;
+  G={x:t.clientX,y:t.clientY,dx:0,dy:0,mode:null,t0:Date.now()};
+  if(S.drawer&&el.closest&&el.closest('.drawer'))G.mode='drawerClose';
+  else if(edgeX<28&&S.screen==='app'&&subScreen())G.mode='back';
+  else if(edgeX<24&&S.screen==='app'&&!S.drawer)G.mode='drawerOpen';
+  else{
+    var sheet=el.closest&&el.closest('.fsSheet,.card[role="region"]');
+    if(sheet&&!(el.closest&&el.closest('button')))G={x:t.clientX,y:t.clientY,dx:0,dy:0,mode:'sheet',el:sheet,t0:Date.now()};
+    else if(el.closest&&el.closest('[data-month-swipe]'))G.mode='month';
+    else G=null;
+  }
+},{passive:true});
+document.addEventListener('touchmove',function(e){
+  if(!G||e.touches.length!==1)return;
+  var t=e.touches[0];G.dx=t.clientX-G.x;G.dy=t.clientY-G.y;
+  var horiz=Math.abs(G.dx)>Math.abs(G.dy)*1.4;
+  if(G.mode==='back'&&horiz){
+    var move=rtl()?-G.dx:G.dx;
+    if(move>0){e.preventDefault();G.active=true;document.body.classList.add('fsBackDrag');
+      var app=appEl();if(app){app.style.transition='none';app.style.transform='translateX('+(rtl()?-move:move)+'px) scale('+(1-Math.min(move,300)/3000)+')';app.style.opacity=1-Math.min(move,320)/1400}
+      shade.style.opacity=Math.min(1,move/160)}
+  }else if(G.mode==='drawerOpen'&&horiz){
+    var m2=rtl()?-G.dx:G.dx;
+    if(m2>6){e.preventDefault();
+      if(!G.active){G.active=true;S.drawer=true;S.confirmDeleteGroup=false;render();
+        var w=drawerWrap();if(w){w.dataset.fsDrag='1';w.dataset.fsIn='1'}}
+      setDrawerDrag(m2)}
+  }else if(G.mode==='drawerClose'&&horiz){
+    var m3=rtl()?G.dx:-G.dx;
+    if(m3>6){e.preventDefault();G.active=true;setDrawerDrag((drawerWrap()&&drawerWrap().querySelector('.drawer')?drawerWrap().querySelector('.drawer').offsetWidth:300)-m3)}
+  }else if(G.mode==='sheet'&&G.dy>0&&Math.abs(G.dy)>Math.abs(G.dx)){
+    e.preventDefault();G.active=true;
+    G.el.style.transition='none';G.el.style.transform='translateY('+G.dy+'px)';G.el.style.opacity=1-Math.min(G.dy,240)/420;
+  }else if(G.mode==='month'&&horiz&&Math.abs(G.dx)>14){
+    G.active=true;
+  }
+},{passive:false});
+document.addEventListener('touchend',function(e){
+  if(!G)return;
+  var g=G;G=null;
+  if(!g.active)return;
+  suppressClick=true;setTimeout(function(){suppressClick=false},150);
+  var app=appEl();
+  if(g.mode==='back'){
+    var move=rtl()?-g.dx:g.dx,vel=move/Math.max(1,Date.now()-g.t0);
+    document.body.classList.remove('fsBackDrag');shade.style.opacity=0;
+    if(app){
+      if(move>90||vel>0.55){
+        app.style.transition='transform .3s cubic-bezier(.32,.72,.24,1),opacity .3s ease';
+        app.style.transform='translateX('+(rtl()?-1:1)*window.innerWidth+'px)';app.style.opacity='0.3';
+        setTimeout(function(){app.style.transition='';app.style.transform='';app.style.opacity='';goBack()},reduced?0:290);
+      }else{
+        app.style.transition='transform .38s cubic-bezier(.2,.9,.25,1.18),opacity .3s ease';
+        app.style.transform='';app.style.opacity='';
+        setTimeout(function(){app.style.transition=''},400);
+      }
+    }
+  }else if(g.mode==='drawerOpen'){
+    var m2=rtl()?-g.dx:g.dx;
+    clearDrawerDrag();
+    var w=drawerWrap();if(w){delete w.dataset.fsDrag;w.classList.add('open')}
+    if(m2<70)closeDrawerAnimated();
+  }else if(g.mode==='drawerClose'){
+    var m3=rtl()?g.dx:-g.dx;
+    clearDrawerDrag();
+    if(m3>70)closeDrawerAnimated();
+    else{var w2=drawerWrap();if(w2)w2.classList.add('open')}
+  }else if(g.mode==='sheet'){
+    var el=g.el;
+    if(g.dy>80){
+      el.style.transition='transform .3s ease,opacity .3s ease';
+      el.style.transform='translateY(120%)';el.style.opacity='0';
+      setTimeout(function(){
+        if(el.classList.contains('fsSheet'))S.pickDay=null;else S.notifOpen=false;
+        render();
+      },reduced?0:280);
+    }else{
+      el.style.transition='transform .38s cubic-bezier(.2,.9,.25,1.18),opacity .3s ease';
+      el.style.transform='';el.style.opacity='';
+      setTimeout(function(){el.style.transition=''},400);
+    }
+  }else if(g.mode==='month'){
+    if(Math.abs(g.dx)>52&&Math.abs(g.dy)<64){
+      var d=g.dx<0?(rtl()?-1:1):(rtl()?1:-1);
+      S.moOff=(S.moOff||0)+d;S._monthDir=d;render();
+    }
+  }
+},{passive:true});
+document.addEventListener('touchcancel',function(){
+  if(!G)return;var g=G;G=null;
+  var app=appEl();
+  if(app){app.style.transition='';app.style.transform='';app.style.opacity=''}
+  document.body.classList.remove('fsBackDrag');shade.style.opacity=0;
+  clearDrawerDrag();
+  if(g.mode==='drawerOpen')closeDrawerAnimated();
+  if(g.el){g.el.style.transition='';g.el.style.transform='';g.el.style.opacity=''}
+},{passive:true});
+})();
+
 </script>
 </body>
 </html>
