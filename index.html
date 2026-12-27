@@ -389,6 +389,29 @@ nav button[aria-current="true"]{color:#fff;background:transparent;box-shadow:non
   #app{grid-template-columns:repeat(3,minmax(0,1fr))}
   #app[data-tab="ch"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.deskPanel{display:none}
+@media (min-width:1024px){
+  /* calendar moderate on one side, data panel takes the bigger space */
+  .heroGrid .glassRows{display:none}
+  .miniCal{flex:.92;max-width:540px}
+  .deskPanel{display:block;flex:1.28;min-width:0;background:#fff;color:#12312C;border-radius:26px;padding:20px 22px;box-shadow:0 14px 30px rgba(6,55,46,.25);max-height:560px;overflow-y:auto}
+  html[data-theme="dark"] .deskPanel{background:#102620;color:#EAF6F1}
+  .dpTitle{font-size:19px;font-weight:850;margin-bottom:4px}
+  .dpDay{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
+  [dir="rtl"] .dpDay{letter-spacing:0}
+  .dpRow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .dpRow:last-child{border-bottom:0}
+  .dpBadge{flex:none;min-width:52px;text-align:center;padding:7px 8px;border-radius:12px;font-weight:850;font-size:13.5px;letter-spacing:.04em}
+  .dpTask{font-weight:700;font-size:15.5px;line-height:1.3}
+  .dpMeta{font-size:12.5px;color:var(--mut)}
+  .dpEmpty{color:var(--mut);padding:14px 0}
+  /* calendar detail: month grid moderate, panel beside it */
+  #app[data-tab="cal"]{grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr)}
+  #app[data-tab="cal"]>.mg{grid-column:auto;order:-1}
+  #app[data-tab="cal"]>.deskPanel{order:-1;max-height:none;align-self:stretch;border:1px solid #E1EEE7;box-shadow:var(--shadow)}
+  #app[data-tab="cal"] .mc{min-height:84px}
+}
 </style>
 </head>
 <body>
@@ -529,6 +552,7 @@ I18N.de["Not shared with you"]="Nicht mit dir geteilt";I18N.ar["Not shared with 
 I18N.de["Weekly chore table"]="Wöchentliche Aufgabentabelle";I18N.ar["Weekly chore table"]="جدول أعمال أسبوعي";
 I18N.de["Shared events"]="Gemeinsame Termine";I18N.ar["Shared events"]="أحداث مشتركة";
 I18N.de["Today"]="Heute";I18N.ar["Today"]="اليوم";
+I18N.de["Tasks today"]="Aufgaben heute";I18N.ar["Tasks today"]="مهام اليوم";I18N.de["Your upcoming tasks"]="Deine nächsten Aufgaben";I18N.ar["Your upcoming tasks"]="مهامك القادمة";
 I18N.de["Tomorrow"]="Morgen";I18N.ar["Tomorrow"]="غدًا";
 I18N.de["nobody"]="niemand";I18N.ar["nobody"]="لا أحد";
 I18N.de["Only me"]="Nur ich";I18N.ar["Only me"]="أنا فقط";
@@ -1647,9 +1671,45 @@ function schedulesHTML(){
   if(isOwner())h+='<div class="seg"><button class="pb" data-act="newcal2">'+esc(tr('+ Create a calendar'))+'</button><button class="pb" data-act="newplan" data-v="rot">'+esc(tr('+ Cleaning plan'))+'</button><button class="pb" data-act="newplan" data-v="shift">'+esc(tr('+ Shift plan'))+'</button></div>';
   return h;
 }
+
+/* desktop side panel (v180): beside the calendar, wide screens only.
+   Owner: everyone's tasks today with 3-letter colour badges.
+   Member: own tasks nearest first. Privacy comes from upcomingItems(). */
+function deskPanel(){
+  var own=isOwner(),items=upcomingItems(60);
+  function badge(m,name){
+    var n=(m?m.n:(name||'?')).replace(/\s+/g,'');
+    var ini=n.slice(0,3).toUpperCase();
+    var bg=m?soft(m.c):'#E2F2EC',fg=m?ink(soft(m.c)):'#12312C';
+    return '<span class="dpBadge" style="background:'+bg+';color:'+fg+'">'+esc(ini)+'</span>';
+  }
+  function row(x,showName){
+    var m=mem(x.who);
+    return '<div class="dpRow">'+badge(m,x.whoName)+'<span class="fl"><span class="dpTask">'+esc(x.title)+'</span>'
+      +'<br><span class="dpMeta">'+(showName&&m?esc(m.n):'')+(showName&&m&&x.time?' \u00b7 ':'')+(x.time?'\uD83D\uDD50 '+esc(x.time):'')+'</span></span></div>';
+  }
+  var h='<aside class="deskPanel" aria-label="'+esc(tr(own?'Tasks today':'Your upcoming tasks'))+'">'
+    +'<div class="dpTitle">'+esc(tr(own?'Tasks today':'Your upcoming tasks'))+'</div>';
+  if(own){
+    var today=items.filter(function(x){return x.off===0});
+    h+='<div class="dpMeta">'+esc(now.toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'}))+'</div>';
+    h+=today.length?today.map(function(x){return row(x,true)}).join('')
+      :'<div class="dpEmpty">\u2713 '+esc(tr('Nothing planned today'))+'</div>';
+  }else{
+    var list=items.slice(0,10),lastOff=-1;
+    if(!list.length)h+='<div class="dpEmpty">\u2713 '+esc(tr('Nothing planned today'))+'</div>';
+    list.forEach(function(x){
+      if(x.off!==lastOff){lastOff=x.off;
+        h+='<div class="dpDay">'+esc(x.off===0?tr('Today'):x.off===1?tr('Tomorrow')
+          :x.dt.toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'short'}))+'</div>';}
+      h+=row(x,false);
+    });
+  }
+  return h+'</aside>';
+}
 function homeView(){
   var h='<div class="heroCal"><div class="heroTop"><div><div class="ht">'+esc(tr('Today & upcoming'))+'</div><div class="hm">'+esc(now.toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'}))+'</div></div><button class="pb" data-act="tab" data-id="cal" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4)">'+esc(tr('All calendars'))+' ›</button></div>'
-    +'<div class="heroGrid">'+miniCalendar()+heroRows()+'</div></div>';
+    +'<div class="heroGrid">'+miniCalendar()+heroRows()+deskPanel()+'</div></div>';
   return h+upcomingHTML()+schedulesHTML();
 }
 
@@ -1739,6 +1799,7 @@ function detailView(){
     if(isOwner()&&!c.chores&&!c.plain){cell.act='pickday';cell.k=dnn(dt)}
     return cell;
   });
+  h+=deskPanel();
   h+=dayPicker(c);
   h+='<h2>'+esc(tr('This week'))+'</h2>';
   var its=items(c);
