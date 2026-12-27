@@ -313,6 +313,82 @@ nav button[aria-current="true"]{color:#fff;background:transparent;box-shadow:non
 .pb,.btnp,.back,.ib,.sw,.iconBtn,nav button,.drawerItem,.whiteBar,button.card,.gcheck,.donebtn,.miniDay,.mc,.drawer,.drawerOverlay,#splash,.splash-card{transition:none!important}
 #navPill{transition:none!important}#navPill.fsPillLand i{animation:none!important}
 }
+
+/* ===== desktop layout (v180): wide screens only, phone untouched ===== */
+#deskSide{display:none}
+@media (min-width:1024px){
+  nav{display:none!important}
+  .w{max-width:600px;padding:0 20px 64px}
+  body.inApp .w{margin:0 0 0 272px;width:auto;max-width:none;padding:0 38px 60px}
+  [dir="rtl"] body.inApp .w{margin:0 272px 0 0}
+  #deskSide{display:none}
+  body.inApp #deskSide{display:flex;flex-direction:column;gap:4px;position:fixed;top:0;bottom:0;inset-inline-start:0;width:272px;z-index:20;padding:26px 18px 20px;overflow-y:auto;color:#fff;background:linear-gradient(170deg,#14524A,#0B3B34 60%,#082E29);box-shadow:18px 0 44px rgba(8,45,38,.28)}
+  [dir="rtl"] body.inApp #deskSide{box-shadow:-18px 0 44px rgba(8,45,38,.28)}
+  .dsLogo{display:flex;align-items:center;gap:12px;margin-bottom:6px;min-width:0}
+  .dsLogo .fl{min-width:0}
+  .dsName,.dsSub{display:block}
+  .dsLogo .logo{width:46px;height:46px;border-radius:15px;margin:0;flex:none}
+  .dsLogo .logo svg{width:24px;height:24px}
+  .dsName{font-size:19px;font-weight:850;letter-spacing:-.01em;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dsSub{font-size:12.5px;color:rgba(255,255,255,.72);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dsSec{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:20px 6px 8px}
+  [dir="rtl"] .dsSec{letter-spacing:0}
+  .dsBtn{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:10px 14px;border:0;border-radius:16px;background:transparent;color:rgba(255,255,255,.82);font:700 15.5px inherit;font-family:inherit;text-align:start;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+  .dsBtn svg{width:21px;height:21px;flex:none}
+  .dsBtn:hover{background:rgba(255,255,255,.10);color:#fff}
+  .dsBtn[aria-current="true"]{background:linear-gradient(145deg,#17C3A5,#0B7A68);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 22px rgba(0,0,0,.28)}
+  .dsMember{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:14px;font-weight:650;font-size:14.5px;color:rgba(255,255,255,.92)}
+  .dsMember .dot{width:12px;height:12px}
+  .dsMember .dsRole{margin-inline-start:auto;font-size:11.5px;color:rgba(255,255,255,.6);font-weight:700}
+  .dsFoot{margin-top:auto;padding-top:18px}
+  .me{position:sticky;top:16px;z-index:9;margin-top:16px;padding:12px 16px;border-radius:24px}
+  #app{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:4px}
+  #app>*{margin-bottom:0!important;min-width:0}
+  #app>h1,#app>h2,#app>p,#app>.heroCal,#app>.nbanner,#app>.note,#app>.seg,#app>.btnp,#app>.back,#app>.cmp,#app>.mg,#app>.lab,#app>input,#app>textarea{grid-column:1/-1}
+  #app>.back{justify-self:start}
+  #app[data-tab="cal"]>.back{order:-4}
+  #app[data-tab="cal"]>h1{order:-3}
+  #app[data-tab="cal"]>p{order:-2}
+  #app[data-tab="cal"]>.mg{order:-1}
+  #app>h1{font-size:32px;margin:14px 0 0}
+  #app>h2{font-size:14px;margin:14px 0 0}
+  .heroCal{padding:26px;border-radius:34px;margin:14px 0 0}
+  .heroTop .ht{font-size:26px}
+  .heroTop .hm{font-size:14.5px}
+  .heroGrid{gap:20px}
+  .miniCal{flex:1.55;padding:18px 18px 14px;border-radius:26px}
+  .miniHead .mm{font-size:18px}
+  .miniGrid{gap:4px}
+  .miniGrid .mh2{font-size:12px}
+  .miniDay{font-size:16px;min-height:54px;border-radius:14px}
+  .glassRows{gap:14px}
+  .glassRow{padding:14px 16px;border-radius:20px}
+  .glassRow .gt{font-size:15.5px;-webkit-line-clamp:3}
+  .glassRow .gm{font-size:13px}
+  .card,.whiteBar,.day{padding:18px;border-radius:24px}
+  .whiteBar .ic{width:52px;height:52px;border-radius:18px}
+  .mg{padding:22px;border-radius:28px;margin:0}
+  .mt{font-size:19px;margin-bottom:14px}
+  .mgrid{gap:6px}
+  .mh{font-size:12.5px}
+  .mc{min-height:100px;font-size:16px;padding:8px 4px 6px;border-radius:16px}
+  .mc .dl{font-size:11.5px;margin-top:4px}
+  .mc .dn2{font-size:11px}
+  .mc i{width:9px;height:9px}
+  .drawer{width:min(400px,86vw)}
+  #app[data-tab="ch"]>div{grid-column:1/-1}
+  .bub{max-width:62%;padding:12px 15px;font-size:15.5px}
+  .cmp{bottom:24px;padding:10px}
+  .cg{grid-template-columns:repeat(12,1fr)}
+  .ig{grid-template-columns:repeat(6,1fr)}
+  .btnp{min-height:54px}
+  button.card:hover,.whiteBar:hover{transform:translateY(-1px)}
+}
+@media (min-width:1500px){
+  body.inApp .w{padding:0 56px 64px}
+  #app{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app[data-tab="ch"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -321,6 +397,7 @@ nav button[aria-current="true"]{color:#fff;background:transparent;box-shadow:non
 <div class="me" id="me"></div>
 <main id="app"></main>
 </div>
+<aside id="deskSide" aria-label="Family Spaces"></aside>
 <div id="drawer"></div>
 <nav aria-label="Hauptnavigation" id="nav"><div>
 <span id="navPill" aria-hidden="true"><i></i></span>
@@ -2015,12 +2092,31 @@ function drawerView(m){
 }
 
 /* ---------- render ---------- */
+
+/* desktop sidebar (v180): wide screens only; same actions as bottom nav */
+function deskSide(){
+  var el=document.getElementById('deskSide');if(!el)return;
+  if(S.screen!=='app'||!mem(S.v)||mem(S.v).deleted){el.innerHTML='';document.body.classList.remove('inApp');return}
+  document.body.classList.add('inApp');
+  var m=mem(S.v);
+  var tabs=[['ov','home','Home'],['cal','cal','Calendars'],['tk','check','Tasks'],['pl','list','Plans'],['ch','chat','Chat']];
+  var h='<div class="dsLogo"><span class="logo">'+ico('cal',24)+'</span><span class="fl"><span class="dsName">'+esc(DB.family?DB.family.name:'Family Spaces')+'</span><br><span class="dsSub">'+esc(m.n)+' \u00b7 '+syncBadge()+'</span></span></div>';
+  h+='<div class="dsSec">'+esc(tr('Main'))+'</div>';
+  h+=tabs.map(function(t){return '<button class="dsBtn" data-act="tab" data-id="'+t[0]+'" aria-current="'+(S.tab===t[0])+'">'+ico(t[1],21)+esc(tr(t[2]))+'</button>'}).join('');
+  var mems=visibleMembers();
+  if(mems.length){
+    h+='<div class="dsSec">'+esc(tr('Family'))+'</div>';
+    h+=mems.map(function(x){return '<div class="dsMember">'+av(x.id,30)+'<span class="dot" style="background:'+esc(x.c||'#12B598')+'"></span><span class="fl" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.n)+'</span>'+(x.role==='owner'?'<span class="dsRole">'+esc(tr('Owner'))+'</span>':'')+'</div>'}).join('');
+  }
+  h+='<div class="dsFoot"><button class="dsBtn" data-act="draweropen">'+ico('menu',21)+esc(tr('Menu'))+'</button></div>';
+  el.innerHTML=h;
+}
 function render(){refreshNow();applyLang();
   ensureColors();
   save();
   var app=document.getElementById('app'),nav=document.getElementById('nav'),me=document.getElementById('me');
   var dr=document.getElementById('drawer');
-  if(S.screen!=='app'||!mem(S.v)||mem(S.v).deleted){nav.style.display='none';me.innerHTML='';me.style.display='none';if(dr)dr.innerHTML='';document.body.classList.remove('drawerOpen');app.innerHTML=startView();return}
+  if(S.screen!=='app'||!mem(S.v)||mem(S.v).deleted){nav.style.display='none';me.innerHTML='';me.style.display='none';if(dr)dr.innerHTML='';document.body.classList.remove('drawerOpen');app.innerHTML=startView();deskSide();return}
   me.style.display='';
   nav.style.display='';
   var m=mem(S.v);
@@ -2045,6 +2141,7 @@ function render(){refreshNow();applyLang();
   document.getElementById('t-pl').innerHTML=ico('list',21)+esc(tr('Plans'));
   document.getElementById('t-ch').innerHTML=ico('chat',21)+esc(tr('Chat'));
   ['ov','cal','tk','pl','ch'].forEach(function(k){document.getElementById('t-'+k).setAttribute('aria-current',S.tab===k)});
+  app.dataset.tab=S.tab;deskSide();
 }
 
 /* ---------- actions ---------- */
