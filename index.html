@@ -82,7 +82,9 @@ textarea.in{resize:vertical}
 @media (prefers-color-scheme:dark){.nbanner{color:#FFE7B8;background:rgba(122,74,18,.45)}}
 .pchip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-weight:750;font-size:13px;border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 14px rgba(150,100,150,.14)}
 .mc.td{font-weight:850;box-shadow:inset 0 0 0 2px var(--acc)}
-.mc i{width:7px;height:7px;border-radius:50%;margin-top:3px;display:block}
+.mc.has{font-weight:850}
+.mc.td.has{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px var(--acc)}
+.mc i{width:8px;height:8px;border-radius:50%;margin-top:3px;display:block;border:1px solid rgba(255,255,255,.85)}
 select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:13px;padding:8px 10px;min-height:42px;max-width:100%;backdrop-filter:blur(16px)}
 select.gr,.gr{background:rgba(167,243,208,.82);color:#173B32;border-radius:999px;padding:4px 10px;font-weight:700}
 .bub{max-width:82%;padding:10px 12px;border-radius:18px;word-break:break-word;border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 8px 18px rgba(150,100,150,.13)}
@@ -161,7 +163,9 @@ nav button[aria-current="true"]{color:#fff;background:linear-gradient(145deg,rgb
 .miniDay:active{background:#E7F4EE}
 .miniDay.td{background:linear-gradient(160deg,#14B898,#0B7A68);color:#fff;font-weight:850;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 16px rgba(11,122,104,.35)}
 .miniDots{position:absolute;bottom:3px;display:flex;gap:3px;justify-content:center}
-.miniDots i{width:5px;height:5px;border-radius:50%;display:block}
+.miniDots i{width:6px;height:6px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.85)}
+.miniDay.has{font-weight:850;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 4px 10px rgba(11,90,75,.18)}
+.miniDay.td.has{box-shadow:inset 0 0 0 3px #fff,0 0 0 3px var(--mk,#FFC53D),0 8px 16px rgba(11,122,104,.35)}
 .miniDay.td .miniDots i{background:#fff!important}
 .glassRows{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
 .glassRow{flex:1;display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);color:#fff;text-align:start;font:inherit;cursor:pointer;width:100%}
@@ -1477,8 +1481,8 @@ function monthGridHTML(cellFor){
   for(var d=1;d<=n;d++){var dt=new Date(y,mo,d),cell=cellFor(dt)||{};
     if(typeof cell==='string')cell={inner:cell};
     var sty=cell.bg?' style="background:'+cell.bg+';color:'+(cell.fg||'#fff')+'"':'';
-    h+=cell.act?'<button type="button" class="mc'+(isCur&&d===now.getDate()?' td':'')+'"'+sty+' data-act="'+cell.act+'" data-k="'+cell.k+'" aria-label="'+d+'">'+d+(cell.inner||'')+'</button>'
-      :'<span class="mc'+(isCur&&d===now.getDate()?' td':'')+'"'+sty+'>'+d+(cell.inner||'')+'</span>'}
+    h+=cell.act?'<button type="button" class="mc'+(cell.bg?' has':'')+(isCur&&d===now.getDate()?' td':'')+'"'+sty+' data-act="'+cell.act+'" data-k="'+cell.k+'" aria-label="'+d+'">'+d+(cell.inner||'')+'</button>'
+      :'<span class="mc'+(cell.bg?' has':'')+(isCur&&d===now.getDate()?' td':'')+'"'+sty+'>'+d+(cell.inner||'')+'</span>'}
   return h+'</div></div>';
 }
 /* duty assignments for a date: [{cal,member}] for shared duty calendars */
@@ -1492,9 +1496,16 @@ function dutiesOn(dt,onlyCal){
   });
   return out;
 }
-function dutyCell(dt,onlyCal,extraDots){
+function markBg(cols){
+  cols=(cols||[]).filter(function(c,i){return c&&cols.indexOf(c)===i}).slice(0,4);
+  if(!cols.length)return null;
+  if(cols.length===1)return {bg:soft(cols[0]),fg:ink(soft(cols[0]))};
+  var stops=cols.map(function(c,i){var a=Math.round(i*100/cols.length),b=Math.round((i+1)*100/cols.length);return soft(c)+' '+a+'% '+b+'%'}).join(',');
+  return {bg:'linear-gradient(135deg,'+stops+')',fg:ink(soft(cols[0]))};
+}
+function dutyCell(dt,onlyCal,extraDots,extraCols){
   var ds=dutiesOn(dt,onlyCal);
-  if(!ds.length)return {inner:extraDots||''};
+  if(!ds.length){var mk=markBg(extraCols);return mk?{bg:mk.bg,fg:mk.fg,inner:extraDots||''}:{inner:extraDots||''}}
   var labels=ds.map(function(x){return '<span class="dl">'+(doneMark('duty:'+x.cal.id+':'+dnn(dt))?'✓ ':'')+esc(calName(x.cal))+(x.time?' '+esc(x.time):'')+'</span><span class="dn2">'+esc(x.member.n)+(x.note?' · '+esc(x.note):'')+'</span>'}).join('');
   if(ds.length===1||ds.every(function(x){return x.member.id===ds[0].member.id}))return {bg:soft(ds[0].member.c),fg:ink(soft(ds[0].member.c)),inner:labels+(extraDots||'')};
   var cols=ds.map(function(x,i){var a=Math.round(i*100/ds.length),b=Math.round((i+1)*100/ds.length);return soft(x.member.c)+' '+a+'% '+b+'%'}).join(',');
@@ -1502,13 +1513,13 @@ function dutyCell(dt,onlyCal,extraDots){
 }
 function myMonth(){
   return monthGridHTML(function(dt){
-    var ix=Math.round((dt-START)/864e5),dots='';
+    var ix=Math.round((dt-START)/864e5),dots='',ecols=[];
     DB.calendars.forEach(function(c){
       if(!canSee(S.v,c))return;
-      if(ix>=0&&ix<7)DB.events.forEach(function(e){if(e.cal===c.id&&e.day===ix&&c.owner===S.v)dots+='<i style="background:'+soft(c.c)+'"></i>'});
+      if(ix>=0&&ix<7)DB.events.forEach(function(e){if(e.cal===c.id&&e.day===ix&&c.owner===S.v){dots+='<i style="background:'+soft(c.c)+'"></i>';ecols.push(c.c)}});
     });
-    if(ix>=0&&ix<7)DB.tasks.filter(function(t){return seeT(t)&&t.who===S.v&&t.day===ix&&!t.done}).forEach(function(t){dots+='<i style="background:'+soft(mem(t.who).c)+'"></i>'});
-    return dutyCell(dt,null,dots);
+    if(ix>=0&&ix<7)DB.tasks.filter(function(t){return seeT(t)&&t.who===S.v&&t.day===ix&&!t.done}).forEach(function(t){dots+='<i style="background:'+soft(mem(t.who).c)+'"></i>';ecols.push(mem(t.who).c)});
+    return dutyCell(dt,null,dots,ecols);
   });
 }
 function familyView(){
@@ -1554,7 +1565,9 @@ function miniCalendar(){
     if(ix>=0&&ix<7){DB.events.forEach(function(e){var c=cal(e.cal);if(c&&canSee(S.v,c)&&entryVisible(c,c.owner)&&e.day===ix)cols.push(c.c)});
       DB.tasks.forEach(function(t){if(seeT(t)&&t.day===ix&&!t.done&&mem(t.who))cols.push(mem(t.who).c)});}
     cols=cols.filter(function(c,i){return cols.indexOf(c)===i}).slice(0,3);
-    h+='<button class="miniDay'+(isCur&&d===now.getDate()?' td':'')+'" data-act="tab" data-id="cal" aria-label="'+d+'">'+d+(cols.length?'<span class="miniDots">'+cols.map(function(c){return '<i style="background:'+vcol(c)+'"></i>'}).join('')+'</span>':'')+'</button>'}
+    var isTd=isCur&&d===now.getDate(),mk=markBg(cols);
+    var sty=mk?(isTd?' style="--mk:'+vcol(cols[0])+'"':' style="background:'+mk.bg+';color:'+mk.fg+'"'):'';
+    h+='<button class="miniDay'+(mk?' has':'')+(isTd?' td':'')+'"'+sty+' data-act="tab" data-id="cal" aria-label="'+d+'">'+d+(cols.length?'<span class="miniDots">'+cols.map(function(c){return '<i style="background:'+vcol(c)+'"></i>'}).join('')+'</span>':'')+'</button>'}
   return h+'</div></div>';
 }
 function heroRows(){
@@ -1793,9 +1806,9 @@ function detailView(){
   if(c.shared&&c.plain&&isOwner())h+=addForm();
   if(!isOwner())h+='<div class="note">'+esc(tr('Only the Owner can change assignments.'))+'</div>';
   h+=monthGridHTML(function(dt){
-    var ix=Math.round((dt-START)/864e5),dots='';
-    if(ix>=0&&ix<7)DB.events.forEach(function(e){if(e.cal===c.id&&e.day===ix&&entryVisible(c,c.owner))dots+='<i style="background:'+soft(c.c)+'"></i>'});
-    var cell=(!c.chores&&!c.plain&&(c.shared||calMode(c)==='manual'))?dutyCell(dt,c,dots):{inner:dots};
+    var ix=Math.round((dt-START)/864e5),dots='',ecols=[];
+    if(ix>=0&&ix<7)DB.events.forEach(function(e){if(e.cal===c.id&&e.day===ix&&entryVisible(c,c.owner)){dots+='<i style="background:'+soft(c.c)+'"></i>';ecols.push(c.c)}});
+    var cell=(!c.chores&&!c.plain&&(c.shared||calMode(c)==='manual'))?dutyCell(dt,c,dots,ecols):(function(){var mk=markBg(ecols);return mk?{bg:mk.bg,fg:mk.fg,inner:dots}:{inner:dots}})();
     if(isOwner()&&!c.chores&&!c.plain){cell.act='pickday';cell.k=dnn(dt)}
     return cell;
   });
