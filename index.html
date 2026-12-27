@@ -33,6 +33,7 @@ button.card{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}b
 .card.lock{opacity:.72}.card.col{flex-direction:column;align-items:stretch}
 .big{padding:16px;border-radius:24px}
 .hero{text-align:center;padding:24px 0 14px}
+.woHero{width:72px;height:72px;border-radius:20px;display:block;margin:0 auto 12px;box-shadow:0 16px 34px rgba(11,122,104,.30)}
 .logo{width:64px;height:64px;border-radius:21px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(145deg,rgba(255,183,213,.95),rgba(217,79,142,.82) 48%,rgba(124,107,217,.82));border:1px solid rgba(255,255,255,.75);box-shadow:0 16px 34px rgba(217,79,142,.30),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(16px)}
 .ic{width:38px;height:38px;border-radius:13px;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 8px 18px rgba(120,90,150,.18);filter:saturate(.72) brightness(1.14)}
 .ic svg{width:20px;height:20px}
@@ -417,6 +418,33 @@ nav button[aria-current="true"]{color:#fff;background:transparent;box-shadow:non
   #app[data-tab="cal"]>.mg{grid-column:auto;order:-1}
   #app[data-tab="cal"]>.deskPanel{order:-1;max-height:none;align-self:stretch;border:1px solid #E1EEE7;box-shadow:var(--shadow)}
   #app[data-tab="cal"] .mc{min-height:84px}
+}
+
+/* ===== desktop start / pre-login pages (v184): wide screens only, phone untouched ===== */
+@media (min-width:1024px){
+  body:not(.inApp) .w{max-width:1040px;padding:0 32px 72px}
+  body:not(.inApp) #app{display:block;margin-top:0}
+  body:not(.inApp) #app>*{max-width:680px;margin-inline:auto}
+  body:not(.inApp) #app>.hero,body:not(.inApp) #app>.startCards{max-width:920px}
+  body:not(.inApp) #app>.note{max-width:860px}
+  body:not(.inApp) #app>h2,body:not(.inApp) #app>.card{max-width:860px}
+  body:not(.inApp) .startHero{padding:54px 0 24px}
+  body:not(.inApp) .startHero .woHero{width:96px;height:96px;border-radius:26px;margin-bottom:16px}
+  body:not(.inApp) .startHero h1{font-size:46px;letter-spacing:-.02em;line-height:1.12}
+  body:not(.inApp) .startHero p.m{font-size:17.5px;margin-top:8px}
+  body:not(.inApp) .startHero .langpick{margin-top:16px}
+  body:not(.inApp) .startCards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px auto 20px}
+  body:not(.inApp) .startCards .card.big{margin:0;padding:26px;min-height:138px;align-items:flex-start;border-radius:28px}
+  body:not(.inApp) .startCards .card.big .t{font-size:20px!important;margin-bottom:5px}
+  body:not(.inApp) .startCards .card.big .m{font-size:15px;line-height:1.5}
+  body:not(.inApp) .note{padding:16px 20px;font-size:15px;line-height:1.55;border-radius:20px}
+  body:not(.inApp) #app>.back{display:flex;margin-top:22px}
+  body:not(.inApp) #app>h1{font-size:34px;margin-top:10px}
+  body:not(.inApp) .hero{padding-top:44px}
+  body:not(.inApp) .hero h1{font-size:34px}
+  body:not(.inApp) .btnp{width:100%}
+  body:not(.inApp) .cg{grid-template-columns:repeat(10,1fr)}
+  #app>.hero{grid-column:1/-1}
 }
 </style>
 </head>
@@ -1456,10 +1484,11 @@ function startView(){
       +accountFields()
       +msgBox()+'<div style="height:12px"></div><button class="btnp" data-act="'+(c?'mkfam':'join')+'">'+esc(tr(c?'Create family':'Join family'))+'</button>';
   }
-  return '<div class="hero"><div class="logo">'+ico('home',28,'#fff')+'</div><h1 style="margin:0">'+esc(tr('Home Order'))+'</h1><p class="m">'+esc(tr('Calendars, tasks, plans and chat for your family.'))+'</p>'+langPicker()+'</div>'
+  var woIc=document.querySelector('link[rel="icon"]');
+  return '<div class="hero startHero">'+(woIc?'<img class="woHero" src="'+woIc.href+'" alt="WO">':'<div class="logo">'+ico('home',28,'#fff')+'</div>')+'<h1 style="margin:0">'+esc(tr('Home Order'))+'</h1><p class="m">'+esc(tr('Calendars, tasks, plans and chat for your family.'))+'</p>'+langPicker()+'</div>'
     +msgBox()
-    +'<button class="card big" data-act="go" data-id="create"><div class="ic" style="background:linear-gradient(145deg,#17C3A5,#0B7A68);width:44px;height:44px;border-radius:15px">'+ico('med',21)+'</div><div class="fl"><div class="t" style="font-size:17px">'+esc(tr('Create a family'))+'</div><div class="m">'+esc(tr('Start a new group. You become the Owner.'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'
-    +'<button class="card big" data-act="go" data-id="join"><div class="ic" style="background:linear-gradient(145deg,#FF9A86,#FF6B57);width:44px;height:44px;border-radius:15px">'+ico('user',21)+'</div><div class="fl"><div class="t" style="font-size:17px">'+esc(tr('Join a family'))+'</div><div class="m">'+esc(tr('Use the code, QR code or invite the Owner sent you.'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'
+    +'<div class="startCards"><button class="card big" data-act="go" data-id="create"><div class="ic" style="background:linear-gradient(145deg,#17C3A5,#0B7A68);width:44px;height:44px;border-radius:15px">'+ico('med',21)+'</div><div class="fl"><div class="t" style="font-size:17px">'+esc(tr('Create a family'))+'</div><div class="m">'+esc(tr('Start a new group. You become the Owner.'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button>'
+    +'<button class="card big" data-act="go" data-id="join"><div class="ic" style="background:linear-gradient(145deg,#FF9A86,#FF6B57);width:44px;height:44px;border-radius:15px">'+ico('user',21)+'</div><div class="fl"><div class="t" style="font-size:17px">'+esc(tr('Join a family'))+'</div><div class="m">'+esc(tr('Use the code, QR code or invite the Owner sent you.'))+'</div></div>'+ico('chev',17,'var(--mut)')+'</button></div>'
     +familySections()
     +installGuide()
     +'<div class="note"><b>'+'☁ '+esc(tr('Cloud sync is on'))+':</b> '+esc(tr('your family, calendars, tasks and chat sync between all family phones through your free Supabase project, and everything also stays saved on this phone for offline use.'))+' '+syncBadge()+'</div>';
